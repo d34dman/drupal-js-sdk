@@ -379,3 +379,11 @@ test("Drupal Menu edge cases for complete branch coverage", () => {
     expect(typeof item.name).toBe("string"); // MenuItem has 'name' not 'title'
   });
 });
+
+test("the menu name cannot change the path", async () => {
+  const call = jest.fn().mockResolvedValue({ data: {} });
+  const menu = new DrupalMenu({ getClientService: () => ({ call }) } as any);
+  await menu.getMenuRaw("../../user/1?x=");
+  expect(call).toHaveBeenCalledWith("get", "/system/menu/..%2F..%2Fuser%2F1%3Fx%3D/linkset");
+  await expect(menu.getMenuRaw("..")).rejects.toThrow();
+});

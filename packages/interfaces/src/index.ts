@@ -5,3 +5,4 @@ export * from "./error";
 export * from "./session";
 export * from "./storage";
 export * from "./entity";
+export * from "./path";

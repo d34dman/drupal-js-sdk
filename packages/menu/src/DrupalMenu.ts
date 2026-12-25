@@ -1,4 +1,9 @@
-import { CoreInterface, XhrInterface, XhrResponse } from "@drupal-js-sdk/interfaces";
+import {
+  CoreInterface,
+  encodePathSegment,
+  XhrInterface,
+  XhrResponse,
+} from "@drupal-js-sdk/interfaces";
 import { DrupalError } from "@drupal-js-sdk/error";
 
 interface MenuDictionary<TValue> {
@@ -67,10 +72,11 @@ export class DrupalMenu {
     return this.getMenuRaw(menuName);
   }
 
-  public getMenuRaw(menuName: string): Promise<XhrResponse<MenuLinkset, unknown>> {
-    return this.client.call("get", `/system/menu/${menuName}/linkset`) as Promise<
-      XhrResponse<MenuLinkset, unknown>
-    >;
+  public async getMenuRaw(menuName: string): Promise<XhrResponse<MenuLinkset, unknown>> {
+    return this.client.call(
+      "get",
+      `/system/menu/${encodePathSegment(menuName)}/linkset`
+    ) as Promise<XhrResponse<MenuLinkset, unknown>>;
   }
 
   /**

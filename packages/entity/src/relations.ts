@@ -15,15 +15,39 @@ type RelationAccessor = {
 
 type RelationFunction = (name: string) => RelationAccessor;
 
-/** Simple in-memory coalescing cache for relationship loads. */
-const relationPromiseCache: Map<string, Promise<Array<EntityRecord<EntityAttributes>>>> = new Map();
+type RelationPromises = Map<string, Promise<Array<EntityRecord<EntityAttributes>>>>;
+
+/**
+ * Relationship loads that are under way, so that the same load is sent once.
+ *
+ * Per service, because each has its own client and user. On a server, a shared
+ * list would give the data of one user to another.
+ */
+const relationPromiseCaches: WeakMap<EntityService, RelationPromises> = new WeakMap();
+
+const getRelationPromises = (service: EntityService): RelationPromises => {
+  const promises: RelationPromises =
+    relationPromiseCaches.get(service) ??
+    new Map<string, Promise<Array<EntityRecord<EntityAttributes>>>>();
+  relationPromiseCaches.set(service, promises);
+  return promises;
+};
 
 const createCacheKey = (
   identifier: EntityIdentifier,
   entityId: string,
-  relationName: string
+  relationName: string,
+  options?: EntityListOptions,
+  adapterKey?: string
 ): string => {
-  return `${identifier.entity}--${identifier.bundle}:${entityId}:${relationName}`;
+  return JSON.stringify([
+    identifier.entity,
+    identifier.bundle,
+    entityId,
+    relationName,
+    options,
+    adapterKey,
+  ]);
 };
 
 /**
@@ -40,7 +64,8 @@ export const attachRelations = <TAttr extends EntityAttributes>(
       load: async <TRel extends EntityAttributes = EntityAttributes>(
         options?: EntityListOptions
       ): Promise<Array<EntityRecord<TRel>>> => {
-        const key = createCacheKey(identifier, record.id, name);
+        const relationPromiseCache = getRelationPromises(service);
+        const key = createCacheKey(identifier, record.id, name, options, adapterKey);
         const existing = relationPromiseCache.get(key) as
           | Promise<Array<EntityRecord<TRel>>>
           | undefined;

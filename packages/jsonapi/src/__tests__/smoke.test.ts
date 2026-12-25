@@ -102,3 +102,14 @@ test("JsonApiEntityAdapter smoke", async () => {
   expect(record.type).toBe("node--article");
   expect(record.attributes.title).toBe("Hello");
 });
+
+test("load() refuses an id that leads to another path", async () => {
+  const call = jest.fn();
+  const adapter = new JsonApiEntityAdapter({
+    id: { entity: "node", bundle: "article" },
+    basePath: "/jsonapi/node/article",
+    client: { call },
+  } as any);
+  await expect(adapter.load("..")).rejects.toThrow();
+  expect(call).not.toHaveBeenCalled();
+});

@@ -5,6 +5,8 @@ import { Client } from "./Client";
 
 // Minimal axios-like client interface to avoid leaking axios types across package boundaries
 interface HttpClientLike {
+  /** The defaults of an axios instance. */
+  defaults?: { baseURL?: string };
   request<T = unknown, D = unknown>(config: XhrRequestConfig<D>): Promise<XhrResponse<T, D>>;
 }
 
@@ -50,7 +52,11 @@ export class AxiosClient extends Client implements XhrInterface {
     const reqCofnig: XhrRequestConfig = {
       method,
       url: path,
-      ...this.config,
+      ...this.getDefaultsFor(
+        config?.url ?? path,
+        this.config,
+        config?.baseURL ?? this.config.baseURL ?? this.client.defaults?.baseURL
+      ),
       ...config,
     };
     return this.request(reqCofnig).then(

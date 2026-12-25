@@ -2,6 +2,7 @@
 /* eslint-disable no-loops/no-loops */
 
 import {
+  encodePathSegment,
   EntityAdapter,
   EntityAdapterContext,
   EntityAttributes,
@@ -69,7 +70,7 @@ export class JsonApiEntityAdapter<TAttributes extends EntityAttributes = EntityA
     entityId: string,
     options?: EntityLoadOptions
   ): Promise<EntityRecord<TAttributes>> {
-    const url = `${this.ctx.basePath}/${encodeURIComponent(entityId)}`;
+    const url = `${this.ctx.basePath}/${encodePathSegment(entityId)}`;
     const params = toXhrParams(options?.jsonapi?.query ?? options?.params);
     const response = await this.ctx.client.call("GET", url, { params });
 

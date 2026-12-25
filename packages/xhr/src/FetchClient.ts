@@ -6,7 +6,7 @@ import {
   XhrQueryParams,
 } from "@drupal-js-sdk/interfaces";
 import { StorageRecordInterface } from "@drupal-js-sdk/interfaces";
-import { Client } from "./Client";
+import { Client, isAbsoluteURL } from "./Client";
 
 type FetchFunctionType = (input: any, init?: any) => Promise<Response>;
 export class FetchClient extends Client implements XhrInterface {
@@ -57,7 +57,11 @@ export class FetchClient extends Client implements XhrInterface {
     const reqCofnig: XhrRequestConfig = {
       method,
       url: path,
-      ...this.config,
+      ...this.getDefaultsFor(
+        config?.url ?? path,
+        this.config,
+        config?.baseURL ?? this.config.baseURL
+      ),
       ...config,
     };
     return this.request(reqCofnig).then(
@@ -73,7 +77,8 @@ export class FetchClient extends Client implements XhrInterface {
   protected async request(reqConfig: XhrRequestConfig): Promise<XhrResponse> {
     let path = "";
     const args: any = {
-      headers: reqConfig.headers ?? {},
+      // A copy, because the headers may be the defaults of all requests.
+      headers: { ...reqConfig.headers },
       method: "get",
       credentials: "same-origin",
     };
@@ -194,19 +199,6 @@ function buildFullPath(baseURL: string, requestedURL: string) {
     return combineURLs(baseURL, requestedURL);
   }
   return requestedURL;
-}
-
-/**
- * Determines whether the specified URL is absolute
- *
- * @param {string} url The URL to test
- * @returns {boolean} True if the specified URL is absolute, otherwise false
- */
-function isAbsoluteURL(url: string) {
-  // A URL is considered absolute if it begins with "<scheme>://" or "//" (protocol-relative URL).
-  // RFC 3986 defines scheme name as a sequence of characters beginning with a letter and followed
-  // by any combination of letters, digits, plus, period, or hyphen.
-  return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url);
 }
 
 /**

@@ -1,5 +1,6 @@
 import {
   CoreInterface,
+  encodePathSegment,
   EntityAdapterContext,
   EntityAdapterFactory,
   EntityAttributes,
@@ -36,7 +37,7 @@ export class EntityService {
     adapterKey?: string
   ): EntityLoader<TAttributes> {
     const client = this.drupal.getClientService();
-    const basePath = `/jsonapi/${identifier.entity}/${identifier.bundle}`;
+    const basePath = `/jsonapi/${encodePathSegment(identifier.entity)}/${encodePathSegment(identifier.bundle)}`;
     const context: EntityAdapterContext = {
       id: identifier,
       basePath,
