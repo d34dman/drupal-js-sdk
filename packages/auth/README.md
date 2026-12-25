@@ -76,12 +76,27 @@ loginStatus(): Promise<boolean>
 #### logout
 
 ```js title=""
-logout(): Promise<XhrResponse>
+logout(logoutToken?: string): Promise<XhrResponse>
 ```
+
+Drupal only accepts a logout with a token. `login()` stores it. For a user who logged in elsewhere, for example at `/user/login`, pass the token from Drupal: `\Drupal::csrfToken()->get('user/logout')`.
 
 ??? example
     ```js hl_lines="1"
     await auth.logout();
+    ```
+
+#### forcedLogout
+
+```js title=""
+forcedLogout(logoutToken?: string): Promise<boolean>
+```
+
+Logs out, then asks Drupal for the login status. Resolves to `false` when the user is still logged in.
+
+??? example
+    ```js hl_lines="1"
+    const isLoggedOut = await auth.forcedLogout(drupalSettings.myModule.logoutToken);
     ```
 
 #### passwordResetByUserName

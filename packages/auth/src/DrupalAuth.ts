@@ -53,6 +53,23 @@ export class DrupalAuth {
     this.session.setItem(this.SESSION_KEY, this.store);
   }
 
+  /**
+   * Clears the auth state and the CSRF header.
+   */
+  private clearDrupalSession() {
+    this.store = {
+      csrf_token: undefined,
+      logout_token: undefined,
+      current_user: {
+        uid: "0",
+        roles: ["anonymous"],
+        name: "Anonymous",
+      },
+    };
+    this.setDrupalSession();
+    this.client.addDefaultHeaders({ "X-CSRF-Token": "" });
+  }
+
   refreshUserSession(): Promise<XhrResponse> {
     return this.getSessionToken();
   }
@@ -109,31 +126,48 @@ export class DrupalAuth {
       },
     };
     return this.client.call("get", "/user/login_status", config).then((response) => {
-      return response.data !== 0;
+      // Drupal sends "0" or "1" as plain text. Some clients turn that into a number.
+      return String(response.data).trim() === "1";
     });
   }
 
-  public forcedLogout(): Promise<boolean> {
-    if (this.store.logout_token) {
-      return (
-        this.logout()
-          // @TODO Reset user is authenticated status.
-          .then(() => true)
-      );
+  /**
+   * Logs out and checks the result with Drupal.
+   *
+   * @param logoutToken - Needed when the user did not log in with login(), see
+   *   logout(). Without any token, only Drupal versions that do not ask for a
+   *   confirmation log the user out.
+   * @returns Whether the user is logged out now. Rejects when Drupal cannot be
+   *   asked.
+   */
+  public async forcedLogout(logoutToken?: string): Promise<boolean> {
+    const token = logoutToken ?? this.store.logout_token;
+    try {
+      if (token) {
+        await this.logout(token);
+      } else {
+        await this.client.call("get", "/user/logout", { withCredentials: true });
+      }
+    } catch {
+      // Drupal also refuses when the user is logged out already or the token is
+      // too old. The login status tells which one it is.
     }
-    const config = {
-      withCredentials: true,
-    };
-    return (
-      this.client
-        .call("get", "/user/logout", config)
-        // @TODO Reset user is authenticated status.
-        .then(() => true)
-    );
+    if (await this.loginStatus()) {
+      return false;
+    }
+    this.clearDrupalSession();
+    return true;
   }
 
-  public logout(): Promise<XhrResponse> {
-    const tokenParam = this.store.logout_token ?? "";
+  /**
+   * Logs out.
+   *
+   * @param logoutToken - Drupal only accepts a logout with this token. login()
+   *   stores it. For a user who logged in elsewhere, Drupal has to provide it:
+   *   \Drupal::csrfToken()->get('user/logout').
+   */
+  public logout(logoutToken?: string): Promise<XhrResponse> {
+    const tokenParam = logoutToken ?? this.store.logout_token ?? "";
     const config = {
       headers: {
         "Content-Type": "application/json",
@@ -148,18 +182,7 @@ export class DrupalAuth {
       .addDefaultHeaders({ "X-CSRF-Token": this.store.csrf_token ?? "" })
       .call("post", "/user/logout", config)
       .then((response) => {
-        // Clear auth state and CSRF header on logout
-        this.store = {
-          csrf_token: undefined,
-          logout_token: undefined,
-          current_user: {
-            uid: "0",
-            roles: ["anonymous"],
-            name: "Anonymous",
-          },
-        };
-        this.setDrupalSession();
-        this.client.addDefaultHeaders({ "X-CSRF-Token": "" });
+        this.clearDrupalSession();
         return response;
       });
   }
