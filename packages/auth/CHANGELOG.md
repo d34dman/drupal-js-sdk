@@ -1,5 +1,47 @@
 # @drupal-js-sdk/auth
 
+## 0.6.0
+
+### Minor Changes
+
+- 9e21e92: Fix the login status and the forced logout.
+
+  - `loginStatus()` understands the plain text answer of Drupal. With `FetchClient` it always returned `true`.
+  - `forcedLogout()` returns `false` when the user is still logged in. Before, it always returned `true`.
+  - `logout()` and `forcedLogout()` accept a logout token, for users who did not log in with `login()`.
+
+- 7de4c7c: HTTP client and auth lifecycle enhancements.
+
+  - XHR
+    - Add AbortSignal and request `timeoutMs` support
+    - Pass through `mode` and `cache`
+    - Support ArrayBuffer bodies
+    - Add optional request/response interceptor signatures to `XhrInterface`
+  - Auth
+    - Defer CSRF token fetch to explicit `auth.init()`
+    - On logout, clear session, reset user to anonymous, and clear `X-CSRF-Token`
+  - Interfaces
+    - Extend `XhrRequestConfig` and `XhrInterface` with the new options and interceptor hooks. No client implements `retry` or the interceptors yet
+
+  Backward compatible; consumers can opt into the new features.
+
+### Patch Changes
+
+- Updated dependencies [5d8dc19]
+- Updated dependencies [5339b57]
+- Updated dependencies [531131f]
+- Updated dependencies [07de4bd]
+- Updated dependencies [e9681cb]
+- Updated dependencies [01f5e9b]
+- Updated dependencies [246c5af]
+- Updated dependencies [7de4c7c]
+- Updated dependencies [5eaba6e]
+  - @drupal-js-sdk/core@0.6.0
+  - @drupal-js-sdk/interfaces@0.6.0
+  - @drupal-js-sdk/xhr@0.6.0
+  - @drupal-js-sdk/error@0.5.2
+  - @drupal-js-sdk/storage@0.5.2
+
 ## 0.5.3
 
 ### Patch Changes

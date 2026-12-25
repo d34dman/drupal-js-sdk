@@ -1,5 +1,24 @@
 # @drupal-js-sdk/settings
 
+## 0.5.4
+
+### Patch Changes
+
+- Updated dependencies [5d8dc19]
+- Updated dependencies [5339b57]
+- Updated dependencies [531131f]
+- Updated dependencies [07de4bd]
+- Updated dependencies [e9681cb]
+- Updated dependencies [01f5e9b]
+- Updated dependencies [246c5af]
+- Updated dependencies [7de4c7c]
+- Updated dependencies [5eaba6e]
+  - @drupal-js-sdk/core@0.6.0
+  - @drupal-js-sdk/interfaces@0.6.0
+  - @drupal-js-sdk/xhr@0.6.0
+  - @drupal-js-sdk/error@0.5.2
+  - @drupal-js-sdk/storage@0.5.2
+
 ## 0.5.3
 
 ### Patch Changes

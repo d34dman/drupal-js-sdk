@@ -1,5 +1,68 @@
 # drupal-js-sdk
 
+## 0.6.0
+
+### Minor Changes
+
+- dc98c20: Unify docs import style and add top-level DrupalSDK facade.
+
+  - Aggregator now exports `DrupalSDK` facade exposing `auth`, `menu`, and `entities` for a smoother DX.
+  - Docs updated to prefer `import { DrupalSDK } from "drupal-js-sdk"` and facade usage.
+  - Menu adds verb-style aliases: `list()` for `getMenu()` and `raw()` for `getMenuRaw()`.
+
+  No breaking changes; previous APIs remain available.
+
+- 01f5e9b: Introduce explicit Entity loading layer with pluggable adapters and cleanup of unused core code.
+
+  Highlights:
+  - New "@drupal-js-sdk/entity" package providing EntityService and EntityLoader (adapter registry).
+  - New "@drupal-js-sdk/jsonapi" adapter for JSON:API entity loading (explicit opt-in).
+  - Aggregator now re-exports the new packages.
+  - Core cleaned up: removed unused resource/entity handlers; removed the entities() convenience from core.
+
+  Breaking note (interfaces):
+  - Removed export of ResourceHandlerInterface from "@drupal-js-sdk/interfaces".
+
+  Migration:
+  - If you previously relied on ResourceHandlerInterface, remove those imports.
+  - For entity loading, opt-in explicitly:
+    1. import { EntityService } from "@drupal-js-sdk/entity";
+    2. import { JsonApiEntityAdapter } from "@drupal-js-sdk/jsonapi";
+    3. const svc = new EntityService(drupal);
+    4. svc.registerAdapter("jsonapi", (ctx) => new JsonApiEntityAdapter(ctx));
+    5. const loader = svc.entity({ entity: "node", bundle: "article" }, "jsonapi");
+       await loader.load("<id>");
+
+### Patch Changes
+
+- Updated dependencies [9e21e92]
+- Updated dependencies [5d8dc19]
+- Updated dependencies [dc98c20]
+- Updated dependencies [5339b57]
+- Updated dependencies [531131f]
+- Updated dependencies [a84415f]
+- Updated dependencies [401451c]
+- Updated dependencies [07de4bd]
+- Updated dependencies [e9681cb]
+- Updated dependencies [01f5e9b]
+- Updated dependencies [7d09317]
+- Updated dependencies [ee6d3a5]
+- Updated dependencies [246c5af]
+- Updated dependencies [9afdbcc]
+- Updated dependencies [7de4c7c]
+- Updated dependencies [5eaba6e]
+  - @drupal-js-sdk/auth@0.6.0
+  - @drupal-js-sdk/core@0.6.0
+  - @drupal-js-sdk/menu@0.5.4
+  - @drupal-js-sdk/interfaces@0.6.0
+  - @drupal-js-sdk/entity@0.6.0
+  - @drupal-js-sdk/jsonapi@0.6.0
+  - @drupal-js-sdk/xhr@0.6.0
+  - @drupal-js-sdk/role@0.5.4
+  - @drupal-js-sdk/settings@0.5.4
+  - @drupal-js-sdk/error@0.5.2
+  - @drupal-js-sdk/storage@0.5.2
+
 ## 0.5.3
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@drupal-js-sdk/entity",
-  "version": "0.5.3",
+  "version": "0.6.0",
   "description": "Drupal JavaScript SDK : Entity facade and loader",
   "keywords": [
     "Drupal",

@@ -1,5 +1,55 @@
 # @drupal-js-sdk/core
 
+## 0.6.0
+
+### Minor Changes
+
+- 5d8dc19: Add default browser session store with in-memory fallback.
+
+  - `Drupal` now initializes `SessionInterface` automatically:
+    - Uses `StorageInWeb(window.localStorage)` in browsers when available
+    - Falls back to `StorageInMemory` otherwise (SSR, tests)
+  - Accepts optional `session` in `DrupalConfig` to override the default.
+  - `CoreInterface` now includes `getSessionService()`.
+
+  This improves DX by ensuring `DrupalAuth` and other consumers have a session by default.
+
+### Patch Changes
+
+- 01f5e9b: Introduce explicit Entity loading layer with pluggable adapters and cleanup of unused core code.
+
+  Highlights:
+  - New "@drupal-js-sdk/entity" package providing EntityService and EntityLoader (adapter registry).
+  - New "@drupal-js-sdk/jsonapi" adapter for JSON:API entity loading (explicit opt-in).
+  - Aggregator now re-exports the new packages.
+  - Core cleaned up: removed unused resource/entity handlers; removed the entities() convenience from core.
+
+  Breaking note (interfaces):
+  - Removed export of ResourceHandlerInterface from "@drupal-js-sdk/interfaces".
+
+  Migration:
+  - If you previously relied on ResourceHandlerInterface, remove those imports.
+  - For entity loading, opt-in explicitly:
+    1. import { EntityService } from "@drupal-js-sdk/entity";
+    2. import { JsonApiEntityAdapter } from "@drupal-js-sdk/jsonapi";
+    3. const svc = new EntityService(drupal);
+    4. svc.registerAdapter("jsonapi", (ctx) => new JsonApiEntityAdapter(ctx));
+    5. const loader = svc.entity({ entity: "node", bundle: "article" }, "jsonapi");
+       await loader.load("<id>");
+
+- Updated dependencies [5339b57]
+- Updated dependencies [531131f]
+- Updated dependencies [07de4bd]
+- Updated dependencies [e9681cb]
+- Updated dependencies [01f5e9b]
+- Updated dependencies [246c5af]
+- Updated dependencies [7de4c7c]
+- Updated dependencies [5eaba6e]
+  - @drupal-js-sdk/interfaces@0.6.0
+  - @drupal-js-sdk/xhr@0.6.0
+  - @drupal-js-sdk/error@0.5.2
+  - @drupal-js-sdk/storage@0.5.2
+
 ## 0.5.3
 
 ### Patch Changes
