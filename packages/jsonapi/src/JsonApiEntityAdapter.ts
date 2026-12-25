@@ -57,9 +57,9 @@ const toXhrParams = (
 };
 
 /** JSON:API entity adapter. */
-export class JsonApiEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
-  implements EntityAdapter<TAttributes>
-{
+export class JsonApiEntityAdapter<
+  TAttributes extends EntityAttributes = EntityAttributes,
+> implements EntityAdapter<TAttributes> {
   private readonly ctx: EntityAdapterContext;
 
   constructor(context: EntityAdapterContext) {

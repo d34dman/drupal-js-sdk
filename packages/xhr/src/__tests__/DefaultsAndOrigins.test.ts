@@ -3,9 +3,13 @@ import { AxiosClient, FetchClient } from "..";
 const baseURL = "https://drupal.example.com";
 const auth = { username: "admin", password: "secret" };
 
-const createFetchClient = (base?: string) => {
+const createFetchClient = (base?: string, config: Record<string, unknown> = { auth }) => {
   const sent: Array<{ url: string; init: any }> = [];
-  const client = new FetchClient({ baseURL: base, auth, headers: { "X-CSRF-Token": "token" } });
+  const client = new FetchClient({
+    baseURL: base,
+    headers: { "X-CSRF-Token": "token" },
+    ...config,
+  });
   client.setClient(async (url: string, init: any) => {
     sent.push({ url, init: { ...init, headers: { ...init.headers } } });
     return new Response("{}", {
@@ -53,7 +57,7 @@ test("FetchClient without a baseURL sends the defaults", async () => {
 });
 
 test("FetchClient does not change the defaults with a request", async () => {
-  const { client, sent } = createFetchClient(baseURL);
+  const { client, sent } = createFetchClient(baseURL, {});
   await client.call("GET", "/one");
   await client.call("POST", "/two");
   expect(sent[0].init.headers["X-CSRF-Token"]).toBeUndefined();

@@ -67,8 +67,7 @@ export const attachRelations = <TAttr extends EntityAttributes>(
         const relationPromiseCache = getRelationPromises(service);
         const key = createCacheKey(identifier, record.id, name, options, adapterKey);
         const existing = relationPromiseCache.get(key) as
-          | Promise<Array<EntityRecord<TRel>>>
-          | undefined;
+          Promise<Array<EntityRecord<TRel>>> | undefined;
         if (existing) return existing;
 
         // Try to use relationship linkage when available to avoid extra requests
