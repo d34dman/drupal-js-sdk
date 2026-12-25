@@ -4,9 +4,12 @@ on:
     branches:
       - main
     paths:
-      - 'packages/*/src'
+      - 'packages/*/src/**'
       - 'packages/*/package.json'
       - '.github/**'
+
+permissions:
+  contents: read
 
 jobs:
   codecov:
@@ -15,7 +18,7 @@ jobs:
     env:
       node-version: 24.x
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - uses: pnpm/action-setup@v4
       name: Install pnpm
       with:
@@ -34,4 +37,6 @@ jobs:
     - name: Run test suite
       run: pnpm -r test
     - name: Codecov
-      uses: codecov/codecov-action@v2
+      uses: codecov/codecov-action@v5
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}

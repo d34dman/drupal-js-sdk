@@ -11,7 +11,7 @@ Having said that, I do intend to respond to security issues and fix them as soon
 
 ## Reporting a Vulnerability
 
-For reporting a bug in drupal-jsonapi-params please send an email to shibinkidd@gmail.com with subject title "SECURITY ISSUE IN DRUPAL-JSONAPI-PARAMS".
+For reporting a vulnerability in drupal-js-sdk please send an email to shibinkidd@gmail.com with subject title "SECURITY ISSUE IN DRUPAL-JS-SDK".
 I would try to respond to the issue within a week's time.
 
 ## Comments on this policy
