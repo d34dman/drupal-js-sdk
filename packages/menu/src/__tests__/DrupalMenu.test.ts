@@ -1,3 +1,4 @@
+import { expect, test, vi } from "vitest";
 import { Drupal } from "@drupal-js-sdk/core";
 import { DrupalMenu } from "../DrupalMenu";
 import { AxiosClient } from "@drupal-js-sdk/xhr";
@@ -123,7 +124,7 @@ test("Drupal Menu : getMenu", async () => {
   const sdk = new Drupal(config);
   const menu = new DrupalMenu(sdk);
 
-  let spy = jest
+  let spy = vi
     .spyOn(menu, "getMenuRaw")
     .mockImplementation((): Promise<any> => Promise.resolve({ data: mockData.valid }));
 
@@ -133,10 +134,10 @@ test("Drupal Menu : getMenu", async () => {
     expect(data).toStrictEqual(mockData.validTree);
   });
 
-  spy = jest
+  spy = vi
     .spyOn(menu, "getMenuRaw")
     .mockImplementation((): Promise<any> => Promise.resolve({ data: mockData.invalid }));
-  expect(menu.getMenu("main")).rejects.toThrow("Menu data is invalid");
+  await expect(menu.getMenu("main")).rejects.toThrow("Menu data is invalid");
   await menu.getMenu("main").catch((error) => {
     expect(error.toString()).toBe("DrupalError: 107 Menu data is invalid");
   });
@@ -188,7 +189,7 @@ test("Drupal Menu list alias method (Line 51)", async () => {
   const sdk = new Drupal(config);
   const menu = new DrupalMenu(sdk);
 
-  const spy = jest
+  const spy = vi
     .spyOn(menu, "getMenuRaw")
     .mockImplementation((): Promise<any> => Promise.resolve({ data: mockData.valid }));
 
@@ -381,7 +382,7 @@ test("Drupal Menu edge cases for complete branch coverage", () => {
 });
 
 test("the menu name cannot change the path", async () => {
-  const call = jest.fn().mockResolvedValue({ data: {} });
+  const call = vi.fn().mockResolvedValue({ data: {} });
   const menu = new DrupalMenu({ getClientService: () => ({ call }) } as any);
   await menu.getMenuRaw("../../user/1?x=");
   expect(call).toHaveBeenCalledWith("get", "/system/menu/..%2F..%2Fuser%2F1%3Fx%3D/linkset");

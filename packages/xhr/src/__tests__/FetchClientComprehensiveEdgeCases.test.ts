@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import { FetchClient, checkFetcher } from "../FetchClient";
 import { XhrRequestConfig } from "@drupal-js-sdk/interfaces";
 
@@ -16,7 +17,7 @@ function mkResponse(init?: any) {
   } as unknown as Response;
 }
 
-global.fetch = jest.fn(() => Promise.resolve(mkResponse())) as jest.Mock;
+global.fetch = vi.fn(() => Promise.resolve(mkResponse())) as Mock;
 
 describe("FetchClient Missing Coverage", () => {
   describe("addDefaultOptions coverage (Lines 52, 60)", () => {
@@ -35,7 +36,7 @@ describe("FetchClient Missing Coverage", () => {
 
   describe("Data handling coverage (Lines 127, 129-130, 133-135)", () => {
     beforeEach(() => {
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
     });
 
     test("should handle FormData request bodies", async () => {
@@ -104,7 +105,7 @@ describe("FetchClient Missing Coverage", () => {
 
   describe("Query parameter handling (Lines 141-144)", () => {
     beforeEach(() => {
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
     });
 
     test("should append query parameters with ? (Line 143)", async () => {
@@ -142,7 +143,7 @@ describe("FetchClient Missing Coverage", () => {
       const client = new FetchClient({ baseURL: "https://timeout.example.com" });
 
       // Mock a slow response
-      (global.fetch as jest.Mock).mockImplementation(() => {
+      (global.fetch as Mock).mockImplementation(() => {
         return new Promise((resolve) => {
           setTimeout(() => resolve(mkResponse()), 50);
         });
@@ -158,7 +159,7 @@ describe("FetchClient Missing Coverage", () => {
 
   describe("Error handling", () => {
     test("should handle request failures", async () => {
-      (global.fetch as jest.Mock).mockImplementation(() => {
+      (global.fetch as Mock).mockImplementation(() => {
         return Promise.reject(new Error("Network error"));
       });
 
@@ -170,7 +171,7 @@ describe("FetchClient Missing Coverage", () => {
 
   describe("CSRF token removal (Line 193)", () => {
     beforeEach(() => {
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
     });
 
     test("should remove X-CSRF-Token for GET method", async () => {
@@ -204,7 +205,7 @@ describe("FetchClient Missing Coverage", () => {
 
   describe("ETag handling (Line 210)", () => {
     test("should set If-None-Match header when ETag is present", async () => {
-      (global.fetch as jest.Mock).mockImplementation(() =>
+      (global.fetch as Mock).mockImplementation(() =>
         Promise.resolve(
           mkResponse({
             headers: { etag: '"test-etag"' },
@@ -220,7 +221,7 @@ describe("FetchClient Missing Coverage", () => {
     });
 
     test("should handle uppercase ETag header", async () => {
-      (global.fetch as jest.Mock).mockImplementation(() =>
+      (global.fetch as Mock).mockImplementation(() =>
         Promise.resolve(
           mkResponse({
             headers: { ETag: '"uppercase-etag"' },
@@ -298,7 +299,7 @@ describe("FetchClient Missing Coverage", () => {
         text: () => Promise.resolve("text fallback"),
       };
 
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(noContentTypeResponse));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(noContentTypeResponse));
 
       const client = new FetchClient({ baseURL: "https://no-content-type.example.com" });
       const response = await client.call("GET", "/no-content-type");
@@ -317,7 +318,7 @@ describe("FetchClient Missing Coverage", () => {
         text: () => Promise.resolve(""),
       };
 
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(no204Response));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(no204Response));
 
       const client = new FetchClient({ baseURL: "https://no-content.example.com" });
       const response = await client.call("DELETE", "/delete-resource");
@@ -336,7 +337,7 @@ describe("FetchClient Missing Coverage", () => {
         text: () => Promise.resolve(""),
       };
 
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(reset205Response));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(reset205Response));
 
       const client = new FetchClient({ baseURL: "https://reset-content.example.com" });
       const response = await client.call("POST", "/reset-form");
@@ -346,7 +347,7 @@ describe("FetchClient Missing Coverage", () => {
     });
 
     test("should handle text content type responses", async () => {
-      (global.fetch as jest.Mock).mockImplementation(() =>
+      (global.fetch as Mock).mockImplementation(() =>
         Promise.resolve(
           mkResponse({
             headers: { "content-type": "text/plain" },
@@ -370,7 +371,7 @@ describe("FetchClient Missing Coverage", () => {
         // No json or text methods
       };
 
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(noMethodsResponse));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(noMethodsResponse));
 
       const client = new FetchClient({ baseURL: "https://no-methods.example.com" });
       const response = await client.call("GET", "/no-methods");
@@ -381,7 +382,7 @@ describe("FetchClient Missing Coverage", () => {
 
   describe("Additional coverage scenarios", () => {
     test("should handle various method cases for CSRF removal", async () => {
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
 
       const client = new FetchClient({ baseURL: "https://method-cases.example.com" });
 
@@ -449,7 +450,7 @@ describe("FetchClient Missing Coverage", () => {
     test("should handle all remaining uncovered FetchClient scenarios", async () => {
       const client = new FetchClient({ baseURL: "https://final-coverage.example.com" });
 
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
 
       // Test mode and cache configuration (Lines 109-110)
       await client.call("GET", "/with-mode", { mode: "cors" });
@@ -496,14 +497,14 @@ describe("FetchClient Missing Coverage", () => {
 
       // Test constructor with window.fetch available
       (global as any).window = {
-        fetch: jest.fn(() => Promise.resolve(mkResponse())),
+        fetch: vi.fn(() => Promise.resolve(mkResponse())),
       };
 
       const client1 = new FetchClient({ baseURL: "https://constructor-test.example.com" });
       expect(client1).toBeInstanceOf(FetchClient);
 
       // Test setClient with different scenarios
-      const customFetch = jest.fn(() => Promise.resolve(mkResponse()));
+      const customFetch = vi.fn(() => Promise.resolve(mkResponse()));
 
       // Test with custom fetch (non-global)
       client1.setClient(customFetch);
@@ -529,7 +530,7 @@ describe("FetchClient Missing Coverage", () => {
       const client = new FetchClient({ baseURL: "https://error-edge.example.com" });
 
       // Test error responses are handled immediately
-      (global.fetch as jest.Mock).mockImplementation(() => {
+      (global.fetch as Mock).mockImplementation(() => {
         return Promise.resolve(mkResponse({ ok: false, status: 503 }));
       });
 
@@ -556,7 +557,7 @@ describe("FetchClient Missing Coverage", () => {
       client3.setClient(() => Promise.resolve(mkResponse()));
 
       // Test calls with edge case configurations
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
 
       // Test without signal to create controller (Line 149)
       await client1.call("GET", "/edge-test", {
@@ -579,7 +580,7 @@ describe("FetchClient Missing Coverage", () => {
     test("should cover final args.signal assignment (Line 149)", async () => {
       const client = new FetchClient({ baseURL: "https://signal-assignment.example.com" });
 
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
 
       // Test when args.signal is undefined and reqConfig.signal is undefined
       // This should trigger: args.signal = reqConfig.signal ?? controller?.signal
@@ -600,7 +601,7 @@ describe("FetchClient Missing Coverage", () => {
     test("should cover method null coalescing (Line 189)", async () => {
       const client = new FetchClient({ baseURL: "https://method-coalescing.example.com" });
 
-      (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+      (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
 
       // Create a request args object with undefined method
       // This should test: String(args.method ?? '')

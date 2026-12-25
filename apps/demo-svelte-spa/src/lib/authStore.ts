@@ -24,16 +24,16 @@ export const checkLogin = async (): Promise<void> => {
   if (isCheckingLogin) {
     return;
   }
-  
+
   isCheckingLogin = true;
-  
+
   try {
     const ok = await auth.loginStatus();
     if (ok) {
       // User is logged in, get their username from the auth store
       const currentUser = auth.store.current_user;
       const username = currentUser?.name || "";
-      
+
       // Only update state if it actually changed to prevent unnecessary re-renders
       authState.update((s) => {
         if (s.isLoggedIn !== true || s.username !== username) {

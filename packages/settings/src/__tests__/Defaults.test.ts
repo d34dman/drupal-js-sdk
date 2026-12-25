@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { DrupalSettings } from "..";
 import { DrupalError } from "@drupal-js-sdk/error";
 

@@ -11,9 +11,21 @@ Quick orientation to the codebase and development flow.
 #### Build and test
 
 - Install: `pnpm i`
-- Build all: `pnpm -r build`
-- Test all: `pnpm -r test`
-- Lint: `pnpm -r lint`
+- Run all checks: `pnpm check`
+- Build: `pnpm build`, test: `pnpm test`, lint: `pnpm lint`, check types: `pnpm typecheck`
+- Format: `pnpm format`
+
+The packages have no scripts or configuration of their own. The tools are set up once, in the root folder. Tests use the source of all packages, so they need no build.
+
+#### Release
+
+All packages share one version.
+
+1. While you work, describe the changes in `CHANGELOG.md` under "Unreleased".
+2. Give that section the new version and the date. Set the version: `pnpm -r --filter "./packages/*" exec npm pkg set version=0.7.0`
+3. Commit, push to `main`, and wait for CI.
+4. Publish with `pnpm release`. It runs all checks first. To try it, run `pnpm -r publish --dry-run`.
+5. Tag the commit with the version, for example `0.7.0`, and push the tag.
 
 #### Key packages
 

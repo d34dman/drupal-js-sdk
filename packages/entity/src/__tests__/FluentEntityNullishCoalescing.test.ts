@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 /**
  * Tests for FluentEntity parameter handling edge cases.
  * Ensures robust behavior when dealing with null/undefined parameters and query options.
@@ -9,7 +10,7 @@ import { attachRelations } from "../relations";
 describe("FluentEntity Parameter Handling", () => {
   describe("External Parameter Merging", () => {
     test("should handle fromParams when external parameters are null", () => {
-      const mockService = { load: jest.fn() };
+      const mockService = { load: vi.fn() };
       const fluentEntity = new FluentEntity(mockService as any, {
         entity: "node",
         bundle: "article",
@@ -27,7 +28,7 @@ describe("FluentEntity Parameter Handling", () => {
     });
 
     test("should handle fromParams with undefined parameter object", () => {
-      const mockService = { load: jest.fn() };
+      const mockService = { load: vi.fn() };
       const fluentEntity = new FluentEntity(mockService as any, {
         entity: "node",
         bundle: "article",
@@ -39,9 +40,9 @@ describe("FluentEntity Parameter Handling", () => {
 
     test("should handle query options without jsonapi property", async () => {
       const mockService = {
-        listPage: jest.fn().mockResolvedValue({ items: [], page: {} }),
-        load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([]),
+        listPage: vi.fn().mockResolvedValue({ items: [], page: {} }),
+        load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([]),
       };
 
       const fluentEntity = new FluentEntity(mockService as any, {
@@ -68,9 +69,9 @@ describe("FluentEntity Parameter Handling", () => {
 
     test("should handle operations when external parameters are null", async () => {
       const mockService = {
-        listPage: jest.fn().mockResolvedValue({ items: [], page: {} }),
-        load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([]),
+        listPage: vi.fn().mockResolvedValue({ items: [], page: {} }),
+        load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([]),
       };
 
       const fluentEntity = new FluentEntity(mockService as any, {
@@ -96,8 +97,8 @@ describe("FluentEntity Parameter Handling", () => {
     test("should handle relationship linkage with null/undefined values", async () => {
       // Test relationship handling when linkage data contains null/undefined values
       const mockService = {
-        load: jest.fn().mockResolvedValue({ id: "test", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([]),
+        load: vi.fn().mockResolvedValue({ id: "test", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([]),
       };
 
       const recordWithNullValues = {
@@ -130,7 +131,7 @@ describe("FluentEntity Parameter Handling", () => {
 
   describe("Edge Case Parameter Scenarios", () => {
     test("should handle FluentEntity with various null/undefined parameter conditions", () => {
-      const mockService = { load: jest.fn() };
+      const mockService = { load: vi.fn() };
       const fluentEntity = new FluentEntity(mockService as any, {
         entity: "node",
         bundle: "article",
@@ -147,8 +148,8 @@ describe("FluentEntity Parameter Handling", () => {
 
     test("should handle relationships with various null/undefined scenarios", async () => {
       const mockService = {
-        load: jest.fn().mockResolvedValue({ id: "loaded", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([]),
+        load: vi.fn().mockResolvedValue({ id: "loaded", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([]),
       };
 
       // Test that nullish coalescing operators are exercised

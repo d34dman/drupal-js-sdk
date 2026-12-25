@@ -1,7 +1,6 @@
+import { expect, test } from "vitest";
 import { AxiosClient } from "..";
-import fetch from "cross-fetch";
 import { FetchClient } from "..";
-global.fetch = fetch;
 
 test.skip("Drupal Menu fetch request", async () => {
   const config = {

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, type Mock } from "vitest";
 import {
   EntityAdapter,
   EntityAdapterContext,
@@ -15,9 +16,9 @@ import { EntityLoader } from "../EntityLoader";
 /**
  * Mock Entity Adapter for testing
  */
-class MockEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
-  implements EntityAdapter<TAttributes>
-{
+class MockEntityAdapter<
+  TAttributes extends EntityAttributes = EntityAttributes,
+> implements EntityAdapter<TAttributes> {
   private mockData: EntityRecord<TAttributes>[];
   private shouldThrowError = false;
   private errorMessage = "Mock adapter error";
@@ -97,9 +98,9 @@ class MockEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
 /**
  * Mock Entity Adapter without optional methods
  */
-class MinimalEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
-  implements EntityAdapter<TAttributes>
-{
+class MinimalEntityAdapter<
+  TAttributes extends EntityAttributes = EntityAttributes,
+> implements EntityAdapter<TAttributes> {
   async load(entityId: string, _options?: EntityLoadOptions): Promise<EntityRecord<TAttributes>> {
     return {
       id: entityId,
@@ -116,9 +117,9 @@ class MinimalEntityAdapter<TAttributes extends EntityAttributes = EntityAttribut
 /**
  * Mock Entity Adapter with partial method support
  */
-class PartialEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
-  implements EntityAdapter<TAttributes>
-{
+class PartialEntityAdapter<
+  TAttributes extends EntityAttributes = EntityAttributes,
+> implements EntityAdapter<TAttributes> {
   async load(entityId: string, _options?: EntityLoadOptions): Promise<EntityRecord<TAttributes>> {
     return {
       id: entityId,
@@ -542,7 +543,7 @@ describe("EntityLoader", () => {
   });
 
   describe("Error Scenarios", () => {
-    test("should handle adapter throwing synchronous errors", () => {
+    test("should handle adapter throwing synchronous errors", async () => {
       const errorAdapter: EntityAdapter = {
         load: () => {
           throw new Error("Synchronous load error");
@@ -551,7 +552,7 @@ describe("EntityLoader", () => {
 
       const errorLoader = new EntityLoader(mockContext, errorAdapter);
 
-      expect(errorLoader.load("1")).rejects.toThrow("Synchronous load error");
+      await expect(errorLoader.load("1")).rejects.toThrow("Synchronous load error");
     });
 
     test("should handle adapter throwing asynchronous errors", async () => {

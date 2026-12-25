@@ -56,8 +56,10 @@ export interface DrupalClient {
   ): Promise<R>;
 }
 
-export interface DrupalClientDefaults<D = any>
-  extends Omit<DrupalClientRequestConfig<D>, "headers"> {
+export interface DrupalClientDefaults<D = any> extends Omit<
+  DrupalClientRequestConfig<D>,
+  "headers"
+> {
   headers: HeadersDefaults;
 }
 

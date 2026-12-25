@@ -1,3 +1,4 @@
+import { expect, test, vi } from "vitest";
 import {
   EntityAdapterContext,
   StorageInterface,
@@ -104,7 +105,7 @@ test("JsonApiEntityAdapter smoke", async () => {
 });
 
 test("load() refuses an id that leads to another path", async () => {
-  const call = jest.fn();
+  const call = vi.fn();
   const adapter = new JsonApiEntityAdapter({
     id: { entity: "node", bundle: "article" },
     basePath: "/jsonapi/node/article",

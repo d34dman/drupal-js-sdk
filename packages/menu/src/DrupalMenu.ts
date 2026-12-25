@@ -89,20 +89,14 @@ export class DrupalMenu {
       const typed = data as MenuLinkset;
       const items: MenuLinksetItem[] = typed.linkset[0].item;
       items.forEach((item: MenuLinksetItem) => {
-        let parentId: string;
-        let level: number;
         // Support legacy and current keys
         const machineName = (item["drupal-menu-machine-name"] ?? item["machine-name"])?.[0] ?? "";
         const hierarchy = (item["drupal-menu-hierarchy"] ?? item["hierarchy"])?.[0] ?? "";
         const id = `${machineName}${hierarchy}`;
         const idArray = id.split(".");
         idArray.pop();
-        parentId = idArray.join(".");
-        level = 0;
-        level = idArray.length;
-        if (level < 2) {
-          parentId = "0";
-        }
+        const level = idArray.length;
+        const parentId = level < 2 ? "0" : idArray.join(".");
         const node: MenuItem = {
           id,
           parentId,

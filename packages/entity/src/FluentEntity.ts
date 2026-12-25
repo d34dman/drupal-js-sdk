@@ -211,7 +211,7 @@ export class FluentEntity<TAttributes extends EntityAttributes = EntityAttribute
       }
       const all = await this.list(options);
       return all.length;
-    } catch (_e) {
+    } catch {
       const all = await this.list(options);
       return all.length;
     }

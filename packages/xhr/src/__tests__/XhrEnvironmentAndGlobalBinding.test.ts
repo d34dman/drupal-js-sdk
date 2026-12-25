@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import { FetchClient } from "../FetchClient";
 
 describe("XHR Environment and Global Binding", () => {
@@ -12,7 +13,7 @@ describe("XHR Environment and Global Binding", () => {
     }) as unknown as Response;
 
   beforeEach(() => {
-    (global.fetch as jest.Mock) = jest.fn(() => Promise.resolve(mkResponse()));
+    (global.fetch as Mock) = vi.fn(() => Promise.resolve(mkResponse()));
   });
 
   test("should create client instances in different JavaScript environments", () => {
@@ -186,21 +187,21 @@ describe("XHR Environment and Global Binding", () => {
     const client = new FetchClient({ baseURL: "https://response-test.example.com" });
 
     // Test 204 No Content
-    (global.fetch as jest.Mock).mockImplementationOnce(() =>
+    (global.fetch as Mock).mockImplementationOnce(() =>
       Promise.resolve(mkResponse({ status: 204 }))
     );
     const res204 = await client.call("DELETE", "/resource");
     expect(res204.data).toBeNull();
 
     // Test 205 Reset Content
-    (global.fetch as jest.Mock).mockImplementationOnce(() =>
+    (global.fetch as Mock).mockImplementationOnce(() =>
       Promise.resolve(mkResponse({ status: 205 }))
     );
     const res205 = await client.call("POST", "/reset");
     expect(res205.data).toBeNull();
 
     // Test non-JSON content type
-    (global.fetch as jest.Mock).mockImplementationOnce(() =>
+    (global.fetch as Mock).mockImplementationOnce(() =>
       Promise.resolve(
         mkResponse({
           headers: { "content-type": "text/plain" },
@@ -216,7 +217,7 @@ describe("XHR Environment and Global Binding", () => {
     const client = new FetchClient({ baseURL: "https://error-test.example.com" });
 
     // Test that error responses are handled properly without retry
-    (global.fetch as jest.Mock).mockImplementation(() => {
+    (global.fetch as Mock).mockImplementation(() => {
       return Promise.resolve(mkResponse({ ok: false, status: 503 }));
     });
 

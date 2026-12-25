@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 /**
  * @file Interface validation tests for @drupal-js-sdk/interfaces
  *

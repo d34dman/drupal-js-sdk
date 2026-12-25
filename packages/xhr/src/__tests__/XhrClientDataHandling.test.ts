@@ -1,3 +1,4 @@
+import { afterEach, beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import { FetchClient } from "../FetchClient";
 
 describe("XHR Client Data Handling", () => {
@@ -14,7 +15,7 @@ describe("XHR Client Data Handling", () => {
     }) as unknown as Response;
 
   beforeEach(() => {
-    (global.fetch as jest.Mock) = jest.fn(() => Promise.resolve(mkResponse()));
+    (global.fetch as Mock) = vi.fn(() => Promise.resolve(mkResponse()));
   });
 
   afterEach(() => {
@@ -147,7 +148,7 @@ describe("XHR Client Data Handling", () => {
         text: () => Promise.resolve('{"test":"data"}'),
       } as unknown as Response;
 
-      (global.fetch as jest.Mock).mockImplementationOnce(() => Promise.resolve(responseWithoutGet));
+      (global.fetch as Mock).mockImplementationOnce(() => Promise.resolve(responseWithoutGet));
 
       const client = new FetchClient({ baseURL: "https://no-headers-get.example.com" });
       const response = await client.call("GET", "/no-get");
@@ -164,7 +165,7 @@ describe("XHR Client Data Handling", () => {
         // Response without standard parsing methods
       } as unknown as Response;
 
-      (global.fetch as jest.Mock).mockImplementationOnce(() => Promise.resolve(noMethodsResponse));
+      (global.fetch as Mock).mockImplementationOnce(() => Promise.resolve(noMethodsResponse));
 
       const client = new FetchClient({ baseURL: "https://no-methods.example.com" });
       const response = await client.call("GET", "/no-methods");

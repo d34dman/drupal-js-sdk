@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { AxiosClient } from "..";
 import { DrupalError } from "@drupal-js-sdk/error";
 import { XhrRequestConfig, XhrResponse } from "@drupal-js-sdk/interfaces";
@@ -270,9 +271,7 @@ test("Axios client comprehensive branch coverage", () => {
         status: 200,
         statusText: "OK",
         headers: {},
-        config: {
-          /* no headers property */
-        },
+        config: {/* no headers property */},
         request: {},
       }),
   } as any);

@@ -250,13 +250,7 @@ async function parseResponseData(response: Response): Promise<unknown> {
 }
 
 function base64Encoder(str: string) {
-  let encodedString = "";
-  if (typeof window === "undefined") {
-    encodedString = Buffer.from(str).toString("base64");
-  } else {
-    encodedString = btoa(str);
-  }
-  return encodedString;
+  return typeof window === "undefined" ? Buffer.from(str).toString("base64") : btoa(str);
 }
 
 export const checkFetcher = () => {

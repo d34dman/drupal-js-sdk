@@ -42,7 +42,7 @@ export class Drupal extends Core {
         // Prefer Web Storage in browser environments.
         const web = new StorageInWeb(() => window.localStorage);
         this.setSessionService(web);
-      } catch (e) {
+      } catch {
         // Fallback to in-memory storage in non-browser or restricted environments.
         const memory = new StorageInMemory();
         this.setSessionService(memory);

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 /**
  * Tests for XHR client edge cases and configuration scenarios.
  * Validates complex environment setups, request configurations, and client behavior.
@@ -16,7 +17,7 @@ describe("XHR Edge Cases and Configuration", () => {
     }) as unknown as Response;
 
   beforeEach(() => {
-    (global.fetch as jest.Mock) = jest.fn(() => Promise.resolve(mkResponse()));
+    (global.fetch as Mock) = vi.fn(() => Promise.resolve(mkResponse()));
   });
 
   test("should handle comprehensive configuration and environment edge cases", async () => {
@@ -31,7 +32,7 @@ describe("XHR Edge Cases and Configuration", () => {
     client.setClient(global.fetch); // Configure with global fetch
 
     // Test with custom fetch implementation
-    const customFetch = jest.fn(() => Promise.resolve(mkResponse()));
+    const customFetch = vi.fn(() => Promise.resolve(mkResponse()));
     client.setClient(customFetch as any); // Configure with custom fetch
 
     // Reset to default fetch configuration

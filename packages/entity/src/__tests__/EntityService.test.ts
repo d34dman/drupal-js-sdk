@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import {
   CoreInterface,
   EntityAdapter,
@@ -153,9 +154,9 @@ class MockCore implements CoreInterface {
 /**
  * Mock Entity Adapter for testing
  */
-class MockEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
-  implements EntityAdapter<TAttributes>
-{
+class MockEntityAdapter<
+  TAttributes extends EntityAttributes = EntityAttributes,
+> implements EntityAdapter<TAttributes> {
   private readonly mockData: EntityRecord<TAttributes>[];
   private readonly mockSingleData: EntityRecord<TAttributes>;
 
@@ -205,9 +206,9 @@ class MockEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
 /**
  * Mock Entity Adapter without optional methods
  */
-class MinimalMockEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
-  implements EntityAdapter<TAttributes>
-{
+class MinimalMockEntityAdapter<
+  TAttributes extends EntityAttributes = EntityAttributes,
+> implements EntityAdapter<TAttributes> {
   async load(entityId: string, _options?: EntityLoadOptions): Promise<EntityRecord<TAttributes>> {
     return {
       id: entityId,
@@ -326,7 +327,7 @@ describe("EntityService", () => {
     });
 
     test("should pass correct context to adapter factory", () => {
-      const mockFactory = jest
+      const mockFactory = vi
         .fn()
         .mockImplementation((_ctx: EntityAdapterContext) => new MockEntityAdapter());
       entityService.registerAdapter("test", mockFactory);
@@ -431,15 +432,15 @@ describe("EntityService", () => {
 
       // Mock the entity() method to return a loader without listPage
       const originalEntity = mockEntityService.entity;
-      mockEntityService.entity = jest.fn().mockImplementation((identifier, adapterKey) => {
+      mockEntityService.entity = vi.fn().mockImplementation((identifier, adapterKey) => {
         return {
-          load: jest.fn(),
-          list: jest
+          load: vi.fn(),
+          list: vi
             .fn()
             .mockResolvedValue([
               { id: "1", type: "node--article", attributes: { title: "Fallback Item" } },
             ]),
-          count: jest.fn(),
+          count: vi.fn(),
           // No listPage method - this should make typeof loader.listPage !== "function" true
         };
       });
@@ -550,7 +551,7 @@ describe("EntityService", () => {
 
   describe("Adapter Context", () => {
     test("should create correct base path for different entity types", () => {
-      const mockFactory = jest
+      const mockFactory = vi
         .fn()
         .mockImplementation((_ctx: EntityAdapterContext) => new MockEntityAdapter());
       entityService.registerAdapter("test", mockFactory);
@@ -579,7 +580,7 @@ describe("EntityService", () => {
     });
 
     test("should pass client service to adapter context", () => {
-      const mockFactory = jest
+      const mockFactory = vi
         .fn()
         .mockImplementation((_ctx: EntityAdapterContext) => new MockEntityAdapter());
       entityService.registerAdapter("test", mockFactory);
@@ -594,7 +595,7 @@ describe("EntityService", () => {
     });
 
     test("should pass config service to adapter context", () => {
-      const mockFactory = jest
+      const mockFactory = vi
         .fn()
         .mockImplementation((_ctx: EntityAdapterContext) => new MockEntityAdapter());
       entityService.registerAdapter("test", mockFactory);
@@ -628,7 +629,7 @@ describe("EntityService", () => {
   describe("Error Handling", () => {
     test("should propagate adapter errors during load", async () => {
       const errorAdapter: EntityAdapter = {
-        load: jest.fn().mockRejectedValue(new Error("Adapter load error")),
+        load: vi.fn().mockRejectedValue(new Error("Adapter load error")),
       };
       const errorFactory = (_ctx: EntityAdapterContext) => errorAdapter;
 
@@ -642,8 +643,8 @@ describe("EntityService", () => {
 
     test("should propagate adapter errors during list", async () => {
       const errorAdapter: EntityAdapter = {
-        load: jest.fn(),
-        list: jest.fn().mockRejectedValue(new Error("Adapter list error")),
+        load: vi.fn(),
+        list: vi.fn().mockRejectedValue(new Error("Adapter list error")),
       };
       const errorFactory = (_ctx: EntityAdapterContext) => errorAdapter;
 
@@ -657,8 +658,8 @@ describe("EntityService", () => {
 
     test("should propagate adapter errors during count", async () => {
       const errorAdapter: EntityAdapter = {
-        load: jest.fn(),
-        count: jest.fn().mockRejectedValue(new Error("Adapter count error")),
+        load: vi.fn(),
+        count: vi.fn().mockRejectedValue(new Error("Adapter count error")),
       };
       const errorFactory = (_ctx: EntityAdapterContext) => errorAdapter;
 
@@ -696,7 +697,7 @@ describe("EntityService", () => {
     });
 
     test("should handle special characters in entity/bundle names", () => {
-      const mockFactory = jest
+      const mockFactory = vi
         .fn()
         .mockImplementation((_ctx: EntityAdapterContext) => new MockEntityAdapter());
       entityService.registerAdapter("test", mockFactory);

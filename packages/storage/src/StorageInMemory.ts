@@ -30,7 +30,7 @@ export class StorageInMemory implements StorageInterface {
       const isAvailable = this.getString(test_string) === test_string;
       this.removeItem(test_string);
       return isAvailable;
-    } catch (e) {
+    } catch {
       return false;
     }
   }

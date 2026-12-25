@@ -1,3 +1,4 @@
+import { expect, test, vi } from "vitest";
 import { AxiosClient, FetchClient } from "..";
 
 const baseURL = "https://drupal.example.com";
@@ -66,7 +67,7 @@ test("FetchClient does not change the defaults with a request", async () => {
 });
 
 test("AxiosClient sends its default headers only to its own site", async () => {
-  const request = jest.fn().mockResolvedValue({ data: "" });
+  const request = vi.fn().mockResolvedValue({ data: "" });
   const client = new AxiosClient({ defaults: { baseURL }, request });
   client.addDefaultHeaders({ "X-CSRF-Token": "token" });
   await client.call("POST", "/x");

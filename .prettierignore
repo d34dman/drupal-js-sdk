@@ -28,7 +28,6 @@ yarn.lock
 CHANGELOG.md
 **/CHANGELOG.md
 mkdocs.yml
-.changeset/**
 .github/**
 apps/drupal-js-sdk-server/**
 
@@ -36,3 +35,7 @@ apps/drupal-js-sdk-server/**
 *.tmp
 *.temp
 .DS_Store
+
+# MkDocs syntax
+packages/**/*.md
+docs/**

@@ -1,5 +1,6 @@
+import { expect, test, vi } from "vitest";
 import { Drupal } from "..";
-import { StorageInMemory } from "@drupal-js-sdk/storage";
+import { StorageInMemory, StorageInWeb } from "@drupal-js-sdk/storage";
 
 test("Drupal initialize", () => {
   const config = {
@@ -57,27 +58,26 @@ test("Drupal initialize with explicit session service (Line 41)", () => {
 
 test("Drupal initialize with web storage success (Line 46)", () => {
   // Mock the StorageInWeb constructor to not throw
-  const { StorageInWeb } = require("@drupal-js-sdk/storage");
   const originalConstructor = StorageInWeb.prototype.constructor;
 
   // Mock isAvailable to return true
-  StorageInWeb.prototype.isAvailable = jest.fn().mockReturnValue(true);
+  StorageInWeb.prototype.isAvailable = vi.fn().mockReturnValue(true);
 
   // Create a working localStorage
   const testData: Record<string, string> = {};
   const mockLocalStorage = {
-    getItem: jest.fn().mockImplementation((key: string) => testData[key] || null),
-    setItem: jest.fn().mockImplementation((key: string, value: string) => {
+    getItem: vi.fn().mockImplementation((key: string) => testData[key] || null),
+    setItem: vi.fn().mockImplementation((key: string, value: string) => {
       testData[key] = value;
     }),
-    removeItem: jest.fn().mockImplementation((key: string) => {
+    removeItem: vi.fn().mockImplementation((key: string) => {
       delete testData[key];
     }),
-    clear: jest.fn().mockImplementation(() => {
+    clear: vi.fn().mockImplementation(() => {
       Object.keys(testData).forEach((key) => delete testData[key]);
     }),
     length: 0,
-    key: jest.fn().mockReturnValue(null),
+    key: vi.fn().mockReturnValue(null),
   };
 
   const originalWindow = (global as any).window;

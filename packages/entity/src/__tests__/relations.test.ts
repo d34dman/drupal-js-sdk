@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import {
   EntityAttributes,
   EntityRecord,
@@ -392,7 +393,7 @@ describe("attachRelations", () => {
 
       // Mock the service load method to track calls
       const originalLoad = mockService.load;
-      const loadSpy = jest.spyOn(mockService, "load");
+      const loadSpy = vi.spyOn(mockService, "load");
 
       // First call
       const firstResult = await enhanced.rel("field_author").load();
@@ -426,7 +427,7 @@ describe("attachRelations", () => {
         baseIdentifier
       );
 
-      const loadSpy = jest.spyOn(mockService, "load");
+      const loadSpy = vi.spyOn(mockService, "load");
 
       // Load different relations
       await enhanced.rel("field_author").load();
@@ -450,7 +451,7 @@ describe("attachRelations", () => {
 
       const enhanced = attachRelations(recordWithRelation, mockService as any, baseIdentifier);
 
-      const loadSpy = jest.spyOn(mockService, "load");
+      const loadSpy = vi.spyOn(mockService, "load");
 
       // First load completes
       await enhanced.rel("field_author").load();
@@ -477,7 +478,7 @@ describe("attachRelations", () => {
 
       const enhanced = attachRelations(recordWithRelation, mockService as any, baseIdentifier);
 
-      const loadSpy = jest.spyOn(mockService, "load");
+      const loadSpy = vi.spyOn(mockService, "load");
 
       const options: EntityListOptions = {
         jsonapi: { query: { include: "nested_field" } },
@@ -512,7 +513,7 @@ describe("attachRelations", () => {
         "custom-adapter"
       );
 
-      const loadSpy = jest.spyOn(mockService, "load");
+      const loadSpy = vi.spyOn(mockService, "load");
 
       await enhanced.rel("field_author").load();
 
@@ -534,7 +535,7 @@ describe("attachRelations", () => {
 
       const enhanced = attachRelations(recordWithoutLinkage, mockService as any, baseIdentifier);
 
-      const listSpy = jest.spyOn(mockService, "list");
+      const listSpy = vi.spyOn(mockService, "list");
 
       const options: EntityListOptions = {
         jsonapi: { query: { "filter[status]": 1 } },

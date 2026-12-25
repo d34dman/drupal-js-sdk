@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 import { attachRelations } from "../relations";
 
 /**
@@ -8,8 +9,8 @@ import { attachRelations } from "../relations";
 describe("Relations Line 51 Coverage", () => {
   test("Line 51: typeStr without double dash should use identifier fallback", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "test", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "test", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const record = {
@@ -47,8 +48,8 @@ describe("Relations Line 51 Coverage", () => {
 
   test("should use identifier fallback when type string is empty", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "empty", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "empty", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const record = {

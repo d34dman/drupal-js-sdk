@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import {
   CoreInterface,
   EntityAdapterContext,
@@ -444,7 +445,7 @@ describe("FluentEntity", () => {
     test("should handle FluentEntity listPage fallback (Lines 117-118)", async () => {
       // Create a mock service that doesn't have listPage method to trigger FluentEntity fallback
       const mockServiceWithoutListPage = {
-        list: jest
+        list: vi
           .fn()
           .mockResolvedValue([{ id: "1", type: "node--article", attributes: { title: "Test" } }]),
         // No listPage method - this should trigger lines 117-118 in FluentEntity
@@ -589,13 +590,13 @@ describe("FluentEntity", () => {
     test("should fallback to list length when count fails", async () => {
       // Create a service that will throw an error during count
       const mockServiceWithError = {
-        list: jest.fn().mockResolvedValue([{ id: "1" }, { id: "2" }]),
-        count: jest.fn().mockRejectedValue(new Error("Count not supported")),
+        list: vi.fn().mockResolvedValue([{ id: "1" }, { id: "2" }]),
+        count: vi.fn().mockRejectedValue(new Error("Count not supported")),
       };
 
       // Replace the internal service's count method
       const originalEntity = entityService.entity;
-      entityService.entity = jest.fn().mockReturnValue(mockServiceWithError);
+      entityService.entity = vi.fn().mockReturnValue(mockServiceWithError);
 
       const count = await fluentEntity.count();
       expect(count).toBe(2);
@@ -608,7 +609,7 @@ describe("FluentEntity", () => {
       // Mock a service with count support
       const mockServiceWithCount = {
         ...entityService,
-        count: jest.fn().mockResolvedValue(42),
+        count: vi.fn().mockResolvedValue(42),
       };
 
       // Create a new FluentEntity with the mocked service
@@ -624,7 +625,7 @@ describe("FluentEntity", () => {
     test("should handle count fallback when service doesn't have count (Lines 149-150)", async () => {
       // Create a mock service without count method to trigger FluentEntity fallback
       const mockServiceWithoutCount = {
-        list: jest.fn().mockResolvedValue([
+        list: vi.fn().mockResolvedValue([
           { id: "1", type: "node--article", attributes: {} },
           { id: "2", type: "node--article", attributes: {} },
           { id: "3", type: "node--article", attributes: {} },
@@ -725,7 +726,7 @@ describe("FluentEntity", () => {
 
       // Override call method to capture the config
       const originalCall = mockClient.call;
-      mockClient.call = jest.fn().mockImplementation(async (method, path, config) => {
+      mockClient.call = vi.fn().mockImplementation(async (method, path, config) => {
         capturedConfig = config;
         return originalCall.call(mockClient, method, path, config);
       });

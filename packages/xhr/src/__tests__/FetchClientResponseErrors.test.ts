@@ -1,6 +1,7 @@
+import { expect, test, vi, type Mock } from "vitest";
 import { FetchClient } from "..";
 
-global.fetch = jest.fn(() =>
+global.fetch = vi.fn(() =>
   Promise.resolve({
     data: JSON.stringify({}),
     ok: false,
@@ -10,7 +11,7 @@ global.fetch = jest.fn(() =>
       return { foo: "bar" };
     },
   })
-) as jest.Mock;
+) as Mock;
 
 test("setclient", async () => {
   const config = {

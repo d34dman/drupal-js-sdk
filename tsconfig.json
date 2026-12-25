@@ -1,20 +1,17 @@
 {
   "compilerOptions": {
-    "target": "ES2015",
-    "module": "commonjs",
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
     "strict": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "declaration": true,
-    "outDir": "./dist",
-    "baseUrl": "./",
-    "allowJs": true,
+    "noEmit": true,
     "paths": {
-      "@drupal-js-sdk/entity": ["packages/entity/src/index.ts"],
-      "@drupal-js-sdk/jsonapi": ["packages/jsonapi/src/index.ts"]
+      "drupal-js-sdk": ["./packages/drupal-js-sdk/src/index.ts"],
+      "@drupal-js-sdk/*": ["./packages/*/src/index.ts"]
     }
   },
-  "exclude": ["node_modules", "**/__tests__/*"],
-  "include": ["./src"]
+  "include": ["packages/*/src", "*.ts"]
 }

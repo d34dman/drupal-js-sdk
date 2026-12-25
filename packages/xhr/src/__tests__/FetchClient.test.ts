@@ -1,3 +1,4 @@
+import { expect, test, vi, type Mock } from "vitest";
 import { FetchClient } from "..";
 import { XhrRequestConfig } from "@drupal-js-sdk/interfaces";
 
@@ -15,7 +16,7 @@ function mkResponse(init?: Partial<Response>) {
   } as unknown as Response;
 }
 
-global.fetch = jest.fn(() => Promise.resolve(mkResponse())) as jest.Mock;
+global.fetch = vi.fn(() => Promise.resolve(mkResponse())) as Mock;
 
 test("Default", async () => {
   const config = {
@@ -111,14 +112,14 @@ test("Basic Auth in node env", async () => {
 
 test("Error handling and AbortSignal", async () => {
   // Test error responses are handled properly
-  const fn = jest.fn().mockResolvedValueOnce(mkResponse({ ok: false, status: 503 }));
-  (global.fetch as jest.Mock).mockImplementation(fn);
+  const fn = vi.fn().mockResolvedValueOnce(mkResponse({ ok: false, status: 503 }));
+  (global.fetch as Mock).mockImplementation(fn);
   const client = new FetchClient({ baseURL: "https://error.example.com" });
   await expect(client.call("GET", "/x")).rejects.toThrow();
 
   // Abort
   const controller = new AbortController();
-  (global.fetch as jest.Mock).mockImplementation(
+  (global.fetch as Mock).mockImplementation(
     () => new Promise((_, reject) => setTimeout(() => reject(new Error("aborted")), 5))
   );
   const p = new FetchClient({ baseURL: "https://abort.example.com" }).call("GET", "/y", {
@@ -130,7 +131,7 @@ test("Error handling and AbortSignal", async () => {
 
 test("Body types: ArrayBuffer and ReadableStream (noop)", async () => {
   // Reset fetch to success response after previous tests may have changed it
-  (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+  (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
   const client = new FetchClient({ baseURL: "https://body.example.com" });
   const ab = new ArrayBuffer(8);
   await client.call("POST", "/ab", { data: ab });
@@ -143,10 +144,10 @@ test("Additional coverage tests", async () => {
   const client = new FetchClient({ baseURL: "https://coverage.example.com" });
 
   // Reset to default implementation for clean testing
-  (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+  (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
 
   // Test error response
-  (global.fetch as jest.Mock).mockImplementation(() =>
+  (global.fetch as Mock).mockImplementation(() =>
     Promise.resolve(mkResponse({ ok: false, status: 400 }))
   );
 
@@ -157,7 +158,7 @@ test("Additional error handling", async () => {
   const client = new FetchClient({ baseURL: "https://error.example.com" });
 
   // Test error response
-  (global.fetch as jest.Mock).mockImplementation(() =>
+  (global.fetch as Mock).mockImplementation(() =>
     Promise.resolve(mkResponse({ ok: false, status: 500 }))
   );
 
@@ -168,7 +169,7 @@ test("Additional method testing", async () => {
   const client = new FetchClient({ baseURL: "https://methods.example.com" });
 
   // Reset to successful response
-  (global.fetch as jest.Mock).mockImplementation(() => Promise.resolve(mkResponse()));
+  (global.fetch as Mock).mockImplementation(() => Promise.resolve(mkResponse()));
 
   // Test different HTTP methods for coverage
   await client.call("PUT", "/put-test");

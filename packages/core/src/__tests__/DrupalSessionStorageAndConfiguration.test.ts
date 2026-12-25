@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 import { Drupal } from "../Drupal";
 import { XhrInterface, XhrResponse } from "@drupal-js-sdk/interfaces";
 
@@ -148,15 +149,15 @@ describe("Drupal Session Storage and Configuration", () => {
   describe("Session Storage Initialization", () => {
     test("should use provided session service", () => {
       const mockSession = {
-        getItem: jest.fn(),
-        setItem: jest.fn(),
-        removeItem: jest.fn(),
-        clear: jest.fn(),
-        getString: jest.fn(),
-        setString: jest.fn(),
-        get: jest.fn(),
-        set: jest.fn(),
-        isAvailable: jest.fn().mockReturnValue(true),
+        getItem: vi.fn(),
+        setItem: vi.fn(),
+        removeItem: vi.fn(),
+        clear: vi.fn(),
+        getString: vi.fn(),
+        setString: vi.fn(),
+        get: vi.fn(),
+        set: vi.fn(),
+        isAvailable: vi.fn().mockReturnValue(true),
       };
 
       const drupal = new Drupal({
@@ -171,12 +172,12 @@ describe("Drupal Session Storage and Configuration", () => {
     test("should initialize Web Storage when localStorage is available", () => {
       // Mock window.localStorage to be available
       const mockLocalStorage = {
-        getItem: jest.fn(),
-        setItem: jest.fn(),
-        removeItem: jest.fn(),
-        clear: jest.fn(),
+        getItem: vi.fn(),
+        setItem: vi.fn(),
+        removeItem: vi.fn(),
+        clear: vi.fn(),
         length: 0,
-        key: jest.fn(),
+        key: vi.fn(),
       };
 
       (global as any).window = { localStorage: mockLocalStorage };

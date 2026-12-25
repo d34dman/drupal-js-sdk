@@ -1,10 +1,11 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment happy-dom
  */
+import { expect, test, vi, type Mock } from "vitest";
 import { FetchClient } from "..";
 import { XhrRequestConfig } from "@drupal-js-sdk/interfaces";
 
-global.fetch = jest.fn(() =>
+global.fetch = vi.fn(() =>
   Promise.resolve({
     data: JSON.stringify({ foo: "bar" }),
     ok: 1,
@@ -15,7 +16,7 @@ global.fetch = jest.fn(() =>
     },
     headers: new Headers({ bar: "baz" }),
   })
-) as jest.Mock;
+) as Mock;
 
 test.skip("setclient", async () => {
   const config = {

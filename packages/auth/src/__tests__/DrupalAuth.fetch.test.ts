@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { Drupal } from "@drupal-js-sdk/core";
 import { StorageInMemory } from "@drupal-js-sdk/storage";
 import { FetchClient } from "@drupal-js-sdk/xhr";

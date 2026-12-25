@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, type Mock } from "vitest";
 import {
   EntityAttributes,
   EntityRecord,
@@ -95,14 +96,6 @@ describe("Relationship Loading and Caching", () => {
 
   beforeEach(() => {
     mockService = new MockEntityService();
-  });
-
-  afterEach(() => {
-    // Clear the relation cache between tests
-    const relationModule = require("../relations");
-    if (relationModule.relationPromiseCache) {
-      relationModule.relationPromiseCache.clear();
-    }
   });
 
   describe("Promise Caching Mechanism", () => {

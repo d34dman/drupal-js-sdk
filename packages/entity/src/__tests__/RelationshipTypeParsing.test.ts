@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 import { attachRelations } from "../relations";
 
 /**
@@ -8,12 +9,12 @@ import { attachRelations } from "../relations";
 describe("Relationship Type String Parsing", () => {
   test("should use identifier fallback when type string has no double-dash", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({
+      load: vi.fn().mockResolvedValue({
         id: "fallback-test",
         type: "test",
         attributes: { name: "Fallback Entity" },
       }),
-      list: jest.fn().mockResolvedValue([]),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     // Create a record with a single relationship that has a type WITHOUT double-dash
@@ -52,12 +53,12 @@ describe("Relationship Type String Parsing", () => {
 
   test("should use identifier fallback when type string is empty", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({
+      load: vi.fn().mockResolvedValue({
         id: "empty-test",
         type: "test",
         attributes: { name: "Empty Type Entity" },
       }),
-      list: jest.fn().mockResolvedValue([]),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const record = {
@@ -94,12 +95,12 @@ describe("Relationship Type String Parsing", () => {
 
   test("should use identifier fallback for single word type strings", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({
+      load: vi.fn().mockResolvedValue({
         id: "single-word-test",
         type: "test",
         attributes: { name: "Single Word Entity" },
       }),
-      list: jest.fn().mockResolvedValue([]),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const record = {
@@ -136,12 +137,12 @@ describe("Relationship Type String Parsing", () => {
 
   test("should parse entity and bundle when type string contains double-dash", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({
+      load: vi.fn().mockResolvedValue({
         id: "split-test",
         type: "test",
         attributes: { name: "Split Entity" },
       }),
-      list: jest.fn().mockResolvedValue([]),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const record = {

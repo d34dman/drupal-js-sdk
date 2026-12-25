@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { FetchClient } from "..";
 
 test("FetchClient throws error when fetch is not available", async () => {

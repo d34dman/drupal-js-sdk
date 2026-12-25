@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 import { attachRelations } from "../relations";
 
 /**
@@ -15,8 +16,8 @@ import { attachRelations } from "../relations";
 describe("Relationship ID Type Conversion", () => {
   test.skip("should handle linkage ID objects with special valueOf behavior", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "special-value", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "special-value", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     // Create an object that's truthy but returns null when accessed during String conversion
@@ -61,8 +62,8 @@ describe("Relationship ID Type Conversion", () => {
 
   test.skip("should handle objects with null prototype chain as IDs", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "null-proto", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "null-proto", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     // Create object with null prototype that might behave differently
@@ -100,8 +101,8 @@ describe("Relationship ID Type Conversion", () => {
 
   test.skip("should convert boolean IDs to string representation", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "boolean-test", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "boolean-test", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const testRecord = {
@@ -138,8 +139,8 @@ describe("Relationship ID Type Conversion", () => {
 
   test.skip("should handle function objects as relationship IDs", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "function-test", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "function-test", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     // Function is truthy and will be converted to string
@@ -174,8 +175,8 @@ describe("Relationship ID Type Conversion", () => {
 
   test.skip("should handle Symbol objects as relationship IDs", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "symbol-test", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "symbol-test", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     // Symbols are truthy and have special string conversion
@@ -208,8 +209,8 @@ describe("Relationship ID Type Conversion", () => {
 
   test("should handle comprehensive ID type variations and conversions", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "varied-test", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "varied-test", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     // Test various truthy ID types and their string conversion

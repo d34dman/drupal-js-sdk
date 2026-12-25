@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 import { FluentEntity } from "../FluentEntity";
 
 /**
@@ -9,12 +10,12 @@ describe("FluentEntity Query Options Merging", () => {
   describe("JSON:API Options Handling", () => {
     test("should properly merge options when jsonapi property is missing", async () => {
       const mockService = {
-        listPage: jest.fn().mockResolvedValue({
+        listPage: vi.fn().mockResolvedValue({
           items: [{ id: "1", type: "test", attributes: {} }],
           page: {},
         }),
-        load: jest.fn().mockResolvedValue({ id: "test-id", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([{ id: "1" }, { id: "2" }]),
+        load: vi.fn().mockResolvedValue({ id: "test-id", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([{ id: "1" }, { id: "2" }]),
       };
 
       const fluentEntity = new FluentEntity(mockService as any, {
@@ -66,9 +67,9 @@ describe("FluentEntity Query Options Merging", () => {
 
     test("should handle operations when external parameters are null", async () => {
       const mockService = {
-        listPage: jest.fn().mockResolvedValue({ items: [], page: {} }),
-        load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([]),
+        listPage: vi.fn().mockResolvedValue({ items: [], page: {} }),
+        load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([]),
       };
 
       const fluentEntity = new FluentEntity(mockService as any, {
@@ -104,9 +105,9 @@ describe("FluentEntity Query Options Merging", () => {
 
     test("should handle operations with undefined options parameter", async () => {
       const mockService = {
-        listPage: jest.fn().mockResolvedValue({ items: [], page: {} }),
-        load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([]),
+        listPage: vi.fn().mockResolvedValue({ items: [], page: {} }),
+        load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([]),
       };
 
       const fluentEntity = new FluentEntity(mockService as any, {
@@ -137,9 +138,9 @@ describe("FluentEntity Query Options Merging", () => {
 
     test("should handle complex options merging scenarios", async () => {
       const mockService = {
-        listPage: jest.fn().mockResolvedValue({ items: [], page: {} }),
-        load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([]),
+        listPage: vi.fn().mockResolvedValue({ items: [], page: {} }),
+        load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([]),
       };
 
       const fluentEntity = new FluentEntity(mockService as any, {
@@ -180,9 +181,9 @@ describe("FluentEntity Query Options Merging", () => {
   describe("Edge Cases for Complete Branch Coverage", () => {
     test("should handle all nullish scenarios in options merging", async () => {
       const mockService = {
-        listPage: jest.fn().mockResolvedValue({ items: [], page: {} }),
-        load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
-        list: jest.fn().mockResolvedValue([]),
+        listPage: vi.fn().mockResolvedValue({ items: [], page: {} }),
+        load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+        list: vi.fn().mockResolvedValue([]),
       };
 
       const fluentEntity = new FluentEntity(mockService as any, {

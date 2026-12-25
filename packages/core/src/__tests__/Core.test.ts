@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { Core } from "..";
 import { StorageInMemory } from "@drupal-js-sdk/storage";
 import { FetchClient } from "@drupal-js-sdk/xhr";

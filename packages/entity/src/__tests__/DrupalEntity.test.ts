@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, type Mock } from "vitest";
 import {
   CoreInterface,
   EntityAdapterFactory,
@@ -149,9 +150,9 @@ class MockCore implements CoreInterface {
 /**
  * Mock Entity Adapter for testing
  */
-class MockEntityAdapter<TAttributes extends EntityAttributes = EntityAttributes>
-  implements EntityAdapter<TAttributes>
-{
+class MockEntityAdapter<
+  TAttributes extends EntityAttributes = EntityAttributes,
+> implements EntityAdapter<TAttributes> {
   async load(entityId: string, _options?: EntityLoadOptions): Promise<EntityRecord<TAttributes>> {
     return {
       id: entityId,

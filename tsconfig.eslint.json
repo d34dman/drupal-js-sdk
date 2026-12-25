@@ -1,8 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "allowJs": true
-  },
-  "include": ["src/**/*", "packages/**/src/**/*", "apps/**/src/**/*", "*.ts", "*.js"],
-  "exclude": ["node_modules", "**/dist/**", "**/coverage/**", "apps/drupal-js-sdk-server/**"]
-}

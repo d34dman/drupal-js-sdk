@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { DrupalError } from "..";
 
 test("Drupal initialize", () => {

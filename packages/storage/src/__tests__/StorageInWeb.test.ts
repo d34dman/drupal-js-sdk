@@ -1,7 +1,8 @@
 /**
- * @jest-environment jsdom
+ * @vitest-environment happy-dom
  */
 
+import { expect, test, vi } from "vitest";
 import { DrupalError } from "@drupal-js-sdk/error";
 import { StorageInWeb } from "../StorageInWeb";
 
@@ -44,10 +45,10 @@ test("StorageInWeb - localStorage", () => {
 test("StorageInWeb Errors", () => {
   const storage = new StorageInWeb();
   expect(storage.isAvailable()).toBe(true);
-  jest.spyOn(storage, "setString").mockImplementation();
+  vi.spyOn(storage, "setString").mockImplementation(() => {});
   expect(storage.isAvailable()).toBe(false);
-  jest.clearAllMocks();
-  jest.spyOn(StorageInWeb.prototype, "setString").mockImplementation(() => {
+  vi.clearAllMocks();
+  vi.spyOn(StorageInWeb.prototype, "setString").mockImplementation(() => {
     throw new Error("FOO");
   });
   try {
@@ -56,5 +57,5 @@ test("StorageInWeb Errors", () => {
     expect(error).toBeInstanceOf(DrupalError);
   }
   expect.assertions(3);
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });

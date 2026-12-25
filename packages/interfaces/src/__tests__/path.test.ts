@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { encodePathSegment } from "..";
 
 test("encodePathSegment keeps a value in its part of the path", () => {

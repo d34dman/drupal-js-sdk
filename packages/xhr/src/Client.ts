@@ -59,7 +59,7 @@ export abstract class Client {
       try {
         const errorJSON: JsonErrorResponseType = JSON.parse(data.responseText);
         error = new DrupalError(errorJSON.code, errorJSON.error);
-      } catch (exception) {
+      } catch {
         // If we fail to parse the error text, that's okay.
         error = new DrupalError(
           DrupalError.INVALID_JSON,

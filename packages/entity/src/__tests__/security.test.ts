@@ -1,14 +1,15 @@
+import { expect, test, vi, type Mock } from "vitest";
 import { EntityService } from "../EntityService";
 import { attachRelations } from "../relations";
 
 const identifier = { entity: "node", bundle: "article" };
 
 const createService = (user: string) => {
-  const load = jest.fn(async (_identifier: unknown, id: string) => {
+  const load = vi.fn(async (_identifier: unknown, id: string) => {
     await new Promise((resolve) => setTimeout(resolve, 5));
     return { id, type: "user--user", attributes: { seenBy: user } };
   });
-  return { load } as unknown as EntityService & { load: jest.Mock };
+  return { load } as unknown as EntityService & { load: Mock };
 };
 const createRecord = (service: EntityService) =>
   attachRelations(

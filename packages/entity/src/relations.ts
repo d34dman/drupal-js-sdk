@@ -117,10 +117,7 @@ export const attachRelations = <TAttr extends EntityAttributes>(
             .then(() => [] as Array<EntityRecord<TRel>>);
         }
 
-        relationPromiseCache.set(
-          key,
-          promise as unknown as Promise<Array<EntityRecord<EntityAttributes>>>
-        );
+        relationPromiseCache.set(key, promise);
         try {
           const res = await promise;
           return res;

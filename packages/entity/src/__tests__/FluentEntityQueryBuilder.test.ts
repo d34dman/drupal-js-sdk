@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 /**
  * Tests for FluentEntity query building functionality.
  * Validates sort operations, pagination, parameter handling, and service method calls.
@@ -11,12 +12,11 @@ describe("FluentEntity Query Building", () => {
 
   test("should handle ASC sort direction correctly", () => {
     // Create FluentEntity instance with mock service
-    const MockService = require("../EntityService").EntityService;
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
-      listPage: jest.fn().mockResolvedValue({ items: [], page: {} }),
-      count: jest.fn().mockResolvedValue(42),
+      load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
+      listPage: vi.fn().mockResolvedValue({ items: [], page: {} }),
+      count: vi.fn().mockResolvedValue(42),
     };
 
     const fluentEntity = new FluentEntity(mockService as any, {
@@ -32,8 +32,8 @@ describe("FluentEntity Query Building", () => {
 
   test("should handle page number parameter in pagination", () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
-      list: jest.fn().mockResolvedValue([]),
+      load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const fluentEntity = new FluentEntity(mockService as any, {
@@ -49,7 +49,7 @@ describe("FluentEntity Query Building", () => {
 
   test("should handle fromParams with invalid query object function", () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
+      load: vi.fn().mockResolvedValue({ id: "1", type: "test", attributes: {} }),
     };
 
     const fluentEntity = new FluentEntity(mockService as any, {
@@ -64,7 +64,7 @@ describe("FluentEntity Query Building", () => {
 
   test("should handle listPage operation without options", async () => {
     const mockService = {
-      listPage: jest
+      listPage: vi
         .fn()
         .mockResolvedValue({ items: [{ id: "1", type: "test", attributes: {} }], page: {} }),
     };
@@ -85,7 +85,7 @@ describe("FluentEntity Query Building", () => {
 
   test("should handle get operation without options", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({ id: "test-id", type: "test", attributes: {} }),
+      load: vi.fn().mockResolvedValue({ id: "test-id", type: "test", attributes: {} }),
     };
 
     const fluentEntity = new FluentEntity(mockService as any, {
@@ -105,7 +105,7 @@ describe("FluentEntity Query Building", () => {
 
   test("should handle count operation without options", async () => {
     const mockService = {
-      list: jest.fn().mockResolvedValue([{ id: "1" }, { id: "2" }]),
+      list: vi.fn().mockResolvedValue([{ id: "1" }, { id: "2" }]),
     };
 
     const fluentEntity = new FluentEntity(mockService as any, {

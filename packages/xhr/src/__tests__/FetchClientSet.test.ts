@@ -1,9 +1,10 @@
+import { expect, test, vi, type Mock } from "vitest";
 import { FetchClient } from "..";
-import fetch2 from "cross-fetch";
 
+const fetch2 = vi.fn();
 const fakeData = { foo: "bar" };
 
-global.fetch = jest.fn(() =>
+global.fetch = vi.fn(() =>
   Promise.resolve({
     data: JSON.stringify(fakeData),
     ok: 1,
@@ -11,7 +12,7 @@ global.fetch = jest.fn(() =>
     statusText: "ok",
     json: () => Promise.resolve(fakeData),
   })
-) as jest.Mock;
+) as Mock;
 
 test("setclient", async () => {
   const config = {

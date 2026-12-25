@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 import { attachRelations } from "../relations";
 
 /**
@@ -10,14 +11,14 @@ import { attachRelations } from "../relations";
 describe("Relationship Double-Dash Type Parsing", () => {
   test("should use entity identifier fallback when type has no double-dash separator", async () => {
     const mockService = {
-      load: jest.fn().mockImplementation((id, entityId) => {
+      load: vi.fn().mockImplementation((id, entityId) => {
         return Promise.resolve({
           id: entityId,
           type: `${id.entity}--${id.bundle}`,
           attributes: { name: `Mock entity ${entityId}` },
         });
       }),
-      list: jest.fn().mockResolvedValue([]),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     // Create a record with single relationship data that explicitly has NO double-dash
@@ -58,14 +59,14 @@ describe("Relationship Double-Dash Type Parsing", () => {
 
   test("should properly split entity and bundle when type contains double-dash", async () => {
     const mockService = {
-      load: jest.fn().mockImplementation((id, entityId) => {
+      load: vi.fn().mockImplementation((id, entityId) => {
         return Promise.resolve({
           id: entityId,
           type: `${id.entity}--${id.bundle}`,
           attributes: { name: `Mock entity ${entityId}` },
         });
       }),
-      list: jest.fn().mockResolvedValue([]),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const testRecord = {
@@ -101,12 +102,12 @@ describe("Relationship Double-Dash Type Parsing", () => {
 
   test("should handle empty type string by using identifier fallback", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({
+      load: vi.fn().mockResolvedValue({
         id: "empty-type-result",
         type: "test",
         attributes: {},
       }),
-      list: jest.fn().mockResolvedValue([]),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const testRecord = {
@@ -141,12 +142,12 @@ describe("Relationship Double-Dash Type Parsing", () => {
 
   test("should handle type strings with special characters but no double-dash", async () => {
     const mockService = {
-      load: jest.fn().mockResolvedValue({
+      load: vi.fn().mockResolvedValue({
         id: "special-chars-result",
         type: "test",
         attributes: {},
       }),
-      list: jest.fn().mockResolvedValue([]),
+      list: vi.fn().mockResolvedValue([]),
     };
 
     const testRecord = {

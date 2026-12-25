@@ -1,3 +1,4 @@
+import { expect, test, vi } from "vitest";
 import { DrupalError } from "@drupal-js-sdk/error";
 import { StorageInMemory } from "../StorageInMemory";
 
@@ -19,10 +20,10 @@ test("StorageBase", () => {
 test("StorageBase Errors", () => {
   const storage = new StorageInMemory();
   expect(storage.isAvailable()).toBe(true);
-  jest.spyOn(storage, "setItem").mockImplementation();
+  vi.spyOn(storage, "setItem").mockImplementation(() => {});
   expect(storage.isAvailable()).toBe(false);
-  jest.clearAllMocks();
-  jest.spyOn(StorageInMemory.prototype, "setItem").mockImplementation(() => {
+  vi.clearAllMocks();
+  vi.spyOn(StorageInMemory.prototype, "setItem").mockImplementation(() => {
     throw new Error("FOO");
   });
   try {
@@ -31,5 +32,5 @@ test("StorageBase Errors", () => {
     expect(error).toBeInstanceOf(DrupalError);
   }
   expect.assertions(3);
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });
