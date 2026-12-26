@@ -85,6 +85,16 @@ The order matters, the versions are a rough guide. There are no dates.
 
 **Done when** `pm_app` uses it and its own code for login, logout and tokens is gone.
 
+### 0.7.1: small things from a second app
+
+Tried with an editor that has its own routes and a list with pages. When the user logs in again in another tab, it could not save any more. With the SDK it can. What was awkward:
+
+- A page of Drupal already has the CSRF token, but the SDK asks for it again. As a header it is never replaced when the session changes. New: `csrfToken` as an option, only as the first token.
+- The app has to look into `cause` to see a timeout. New: a property for it on `DrupalError`.
+- `baseURL: "/"` is wrong for a Drupal in a subfolder. Guide: `drupalSettings.path.baseUrl`.
+- Routes can have their own format for errors. Guide: it is in `data`.
+- Some libraries repeat failed requests by themselves, the SDK does not. Guide: say so.
+
 ### 0.8: content
 
 - `sdk.content("node", "article")`: list, get, create, update and delete with JSON:API.
