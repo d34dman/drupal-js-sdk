@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://d34dman.github.io/drupal-js-sdk/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://d34dman.github.io/drupal-js-sdk/dev/onboarding/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://d34dman.github.io/drupal-js-sdk/guide/authentication/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://d34dman.github.io/drupal-js-sdk/guide/cors/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://d34dman.github.io/drupal-js-sdk/guide/errors/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://d34dman.github.io/drupal-js-sdk/guide/menu/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://d34dman.github.io/drupal-js-sdk/guide/requests/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+</urlset>
