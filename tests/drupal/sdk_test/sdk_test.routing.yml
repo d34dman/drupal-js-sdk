@@ -1,0 +1,21 @@
+sdk_test.echo:
+  path: "/api/sdk-test/echo"
+  methods: [GET, POST, PATCH, DELETE]
+  defaults:
+    _controller: '\Drupal\sdk_test\Controller\EchoController::echo'
+  requirements:
+    _user_is_logged_in: "TRUE"
+    _csrf_request_header_token: "TRUE"
+  options:
+    no_cache: TRUE
+    _auth: ["basic_auth", "cookie"]
+
+# What a page would put into drupalSettings.
+sdk_test.logout_token:
+  path: "/api/sdk-test/logout-token"
+  defaults:
+    _controller: '\Drupal\sdk_test\Controller\EchoController::logoutToken'
+  requirements:
+    _user_is_logged_in: "TRUE"
+  options:
+    no_cache: TRUE

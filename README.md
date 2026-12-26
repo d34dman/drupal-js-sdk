@@ -2,21 +2,24 @@
 
 [![codecov](https://img.shields.io/codecov/c/github/d34dman/drupal-js-sdk?style=flat-square&token=KVXZUI3JLK)](https://codecov.io/gh/d34dman/drupal-js-sdk)
 
-Monorepo for Drupal Javascript SDK.
+The small client for JavaScript apps that use a Drupal session: login, CSRF tokens, custom routes, errors and menus.
 
-**This Project is in a very early phase of its development. Things are very volatile and evolving.**
+```ts
+import { DrupalSDK } from "drupal-js-sdk";
 
-**Drupal JavaScript SDK** is an SDK for JavaScript developers for creating applications that connect to a Drupal backend.
+const sdk = new DrupalSDK({ baseURL: "/" });
 
-You can benefit from this SDK if you are developing a JavaScript application that:
+await sdk.auth.login("alice", "secret");
+const board = await sdk.request("/api/my-module/board/1");
+await sdk.request("/api/my-module/board/1", { method: "PATCH", json: board });
+```
 
-- Connects to a Decoupled Drupal Application
-- Authenticates with Drupal
-- Use experimental features of the decoupled menu
-- Handle error messages while interacting with Drupal more gracefully
-- Can use some guides and API that can help you with many common scenarios
+- [Documentation](https://d34dman.github.io/drupal-js-sdk/)
+- [Changelog](CHANGELOG.md)
+- [Direction, guidelines and roadmap](ROADMAP.md)
+- [Development](docs/dev/onboarding.md)
 
-This project feature overlaps with a lot of other open-source projects. The primary goal of this SDK would be to treat guides and examples as first-class citizen and not as an afterthought.
+**Before 1.0, minor versions can have breaking changes.**
 
 ## Resources
 
@@ -28,8 +31,8 @@ Development is happening in [GitHub](https://github.com/d34dman/drupal-js-sdk). 
 
 ## Supported Drupal Versions
 
-- Drupal 10
 - Drupal 11
+- Drupal 12
 
 ## Related Projects
 

@@ -1,48 +1,45 @@
-### Onboarding for Contributors
+# Development
 
-Quick orientation to the codebase and development flow.
+The purpose, the rules and the plans are in [`ROADMAP.md`](https://github.com/d34dman/drupal-js-sdk/blob/main/ROADMAP.md).
 
-#### Monorepo layout
+## Folders
 
-- `packages/` contains publishable packages (core, interfaces, xhr, storage, auth, entity, jsonapi, menu, error).
-- `drupal-js-sdk/` package re-exports most public APIs for convenience.
-- `docs/` MkDocs site with guides and module docs.
+- `packages/drupal-js-sdk/src`: the SDK. Each file only imports files to its right:
 
-#### Build and test
+```mermaid
+graph LR
+  index --> auth & menu --> http --> error
+```
 
-- Install: `pnpm i`
-- Run all checks: `pnpm check`
-- Build: `pnpm build`, test: `pnpm test`, lint: `pnpm lint`, check types: `pnpm typecheck`
-- Format: `pnpm format`
+- `packages/drupal-js-sdk/tests`: `unit.test.ts`, and `drupal.test.ts` for a real Drupal
+- `tests/drupal`: installs a Drupal for the tests
+- `apps/demo-svelte-spa`: a small app
+- `docs`: this site
 
-The packages have no scripts or configuration of their own. The tools are set up once, in the root folder. Tests use the source of all packages, so they need no build.
+## Commands
 
-#### Release
+```bash
+pnpm install
+pnpm check     # everything except the tests with Drupal
+pnpm test
+pnpm format
+```
 
-All packages share one version.
+## Tests with Drupal
 
-1. While you work, describe the changes in `CHANGELOG.md` under "Unreleased".
-2. Give that section the new version and the date. Set the version: `pnpm -r --filter "./packages/*" exec npm pkg set version=0.7.0`
-3. Commit, push to `main`, and wait for CI.
-4. Publish with `pnpm release`. It runs all checks first. To try it, run `pnpm -r publish --dry-run`.
-5. Tag the commit with the version, for example `0.7.0`, and push the tag.
+Needs PHP with SQLite, and Composer.
 
-#### Key packages
+```bash
+tests/drupal/setup.sh /tmp/drupal 11
+PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8888 -t /tmp/drupal/web /tmp/drupal/web/.ht.router.php
 
-- `@drupal-js-sdk/interfaces`: shared types and contracts.
-- `@drupal-js-sdk/core`: wires config, session and transport; exposes `Drupal`.
-- `@drupal-js-sdk/xhr`: `FetchClient` and `AxiosClient` implementing `XhrInterface`.
-- `@drupal-js-sdk/auth`: `DrupalAuth` (login/logout, session token, CSRF header).
-- `@drupal-js-sdk/entity` + `@drupal-js-sdk/jsonapi`: entity loading via adapters.
+# In another terminal
+DRUPAL_URL=http://127.0.0.1:8888 pnpm test
+```
 
-#### Development tips
+## Release
 
-- Prefer `interfaces` types over widening types to keep boundaries clean.
-- `DrupalError` should be thrown from transport boundaries for consistent error handling.
-- For browser apps, set session via `drupal.setSessionService(new StorageInWeb())`.
-
-See also:
-
-- [System Architecture](architecture.md)
-- [Runtime Architecture](runtime.md)
-- [Login Sequence](sequence-login.md)
+1. Give "Unreleased" in `CHANGELOG.md` the version and the date, and set the version in `packages/drupal-js-sdk/package.json`.
+2. Commit, push to `main`, and wait for CI.
+3. `pnpm release`. To try it: `pnpm -r publish --dry-run`.
+4. Tag the commit with the version, for example `0.7.0`, and push the tag.

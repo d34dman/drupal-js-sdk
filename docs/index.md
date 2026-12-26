@@ -1,101 +1,54 @@
 # Drupal JavaScript SDK
 
+The small client for JavaScript apps that use a Drupal session, for example a Svelte, React or Vue app inside a Drupal page.
 
-Build modern JavaScript apps that connect to Drupal — fast and with minimal fuss. :material-rocket:
+- **Login and logout** with the session of Drupal
+- **CSRF tokens** without any work
+- **Any route** of Drupal or your own modules
+- **Errors** with the message of Drupal, also per field
+- **Menus** as a tree
 
-
-
-<div class="grid cards" markdown>
-
--   :material-clock-fast:{ .lg .middle } __Set up in 5 minutes__
-
-    ---
-
-    Install, configure, and make your first request in minutes.
-
-    [:octicons-arrow-right-24: Getting started](guide/getting-started.md)
-
--   :material-scale-balance:{ .lg .middle } __Open Source, MIT__
-
-    ---
-
-    Drupal JavaScript SDK is licensed under MIT and available on [GitHub](https://github.com/d34dman/drupal-js-sdk/blob/main/LICENSE)
-
-    [:octicons-arrow-right-24: License](https://github.com/d34dman/drupal-js-sdk/blob/main/LICENSE)
-
--   :fontawesome-brands-drupal: __Decoupled Drupal__
-
-    ---
-
-    Tightly integrated with Drupal Core's Authentication, Menu & Entity systems.
-
-
--   :fontawesome-brands-js: __JavaScript__
-
-    ---
-
-    JavaScript API that works in NodeJS and Browser.
-
-
-</div>
-
-
----
-
-## Why this SDK?
-
-- :material-check: **Simple core**: Config, session, HTTP client
-- :material-check: **Pick what you need**: `@drupal-js-sdk/auth`, `@drupal-js-sdk/menu`, etc.
-- :material-check: **Entities**: `@drupal-js-sdk/entity` + adapters like `@drupal-js-sdk/jsonapi`
-- :material-check: **Typed**: Strict TypeScript types and clear error primitives
-
----
+It has no dependencies, and works in browsers and in Node.js. Supported are Drupal 11 and 12.
 
 ## Install
 
-=== "npm"
-
-    ```bash
-    npm install drupal-js-sdk @drupal-js-sdk/auth
-    # optional
-    npm install @drupal-js-sdk/entity @drupal-js-sdk/jsonapi
-    ```
-
-=== "yarn"
-
-    ```bash
-    yarn add drupal-js-sdk @drupal-js-sdk/auth
-    # optional
-    yarn add @drupal-js-sdk/entity @drupal-js-sdk/jsonapi
-    ```
-
----
+```bash
+npm install drupal-js-sdk
+```
 
 ## Quick start
 
-```js
+```ts
 import { DrupalSDK } from "drupal-js-sdk";
-import { JsonApiEntityAdapter } from "@drupal-js-sdk/jsonapi";
 
-const sdk = new DrupalSDK({ baseURL: "https://example.com" });
+// "/" is the site that the page comes from. Otherwise use the full URL.
+const sdk = new DrupalSDK({ baseURL: "/" });
 
-// Auth
-await sdk.auth.login("admin", "Z1ON0101");
-
-// Entities via JSON:API
-sdk.entities.registerAdapter("jsonapi", (ctx) => new JsonApiEntityAdapter(ctx));
-const article = await sdk.entities
-  .entity({ entity: "node", bundle: "article" }, "jsonapi")
-  .load("123");
-
-// Pagination
-const { items, page } = await sdk.entities.node("article").page({ limit: 5 }).listPage();
+await sdk.auth.login("alice", "secret");
+const board = await sdk.request("/api/my-module/board/1");
+await sdk.request("/api/my-module/board/1", { method: "PATCH", json: board });
+const menu = await sdk.menu.getMenu("main");
+await sdk.auth.logout();
 ```
 
----
+## Options
 
-## Explore next
+| Option    | Purpose                                                                            |
+| --------- | ---------------------------------------------------------------------------------- |
+| `baseURL` | The URL of the site. A path only works in browsers.                                |
+| `auth`    | Used instead of the session, see [Authentication](guide/authentication.md).        |
+| `headers` | Headers for each request to the site.                                              |
+| `fetch`   | Replaces the global `fetch`, for example for tests or logging.                     |
+| `storage` | Keeps the logout token. The default is the `localStorage`, or the memory on a server. |
 
-- [Intro & Architecture](guide/introduction.md)
+!!! warning "On a server"
+
+    Create one `DrupalSDK` per request. An instance belongs to one user.
+
+## Next
+
+- [Requests](guide/requests.md)
 - [Authentication](guide/authentication.md)
+- [Errors](guide/errors.md)
 - [Menus](guide/menu.md)
+- [Another domain (CORS)](guide/cors.md)

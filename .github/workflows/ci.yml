@@ -20,9 +20,35 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm build:demo
       # Shows new advisories without blocking unrelated work.
       - run: pnpm audit
         continue-on-error: true
+
+  drupal:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        drupal: [11, 12]
+    env:
+      DRUPAL_URL: http://127.0.0.1:8888
+      PHP_CLI_SERVER_WORKERS: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: gd, pdo_sqlite
+      - run: pnpm install --frozen-lockfile
+      - run: tests/drupal/setup.sh "$RUNNER_TEMP/drupal" ${{ matrix.drupal }}
+      - run: php -S 127.0.0.1:8888 -t "$RUNNER_TEMP/drupal/web" "$RUNNER_TEMP/drupal/web/.ht.router.php" > /dev/null 2>&1 &
+      - run: curl --silent --fail --retry 10 --retry-connrefused "$DRUPAL_URL/user/login_status?_format=json"
       - run: pnpm coverage
       - uses: codecov/codecov-action@v5
         with:

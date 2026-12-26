@@ -34,7 +34,7 @@ await sdk.request("/api/my-module/board/1", { method: "PATCH", json: board });
 
 ### Design
 
-1. **One package, no dependencies.** Folders separate the parts.
+1. **One package, no dependencies.** Files separate the parts.
 2. **Imports go in one direction:** `index → auth, menu, content → http → error`. `auth`, `menu` and `content` do not import each other. A lint rule checks this.
 3. **It works after `new DrupalSDK({ baseURL })`.** No registration and no `init()`.
 4. **Add an abstraction with its second use, not before.**
@@ -55,7 +55,6 @@ await sdk.request("/api/my-module/board/1", { method: "PATCH", json: board });
 2. Unit tests use a fake `fetch` with answers recorded from Drupal. They cover what is hard to cause on a real site.
 3. Test behaviour through the public API, not internal classes.
 4. A bug fix starts with a test that fails.
-5. The examples in the README run as tests.
 
 ### Working on it
 
@@ -76,7 +75,7 @@ The order matters, the versions are a rough guide. There are no dates.
 - `sdk.request()` for any route:
   - gets the CSRF token when it is first needed, and once again when Drupal refuses it
   - sends and reads JSON, accepts files, `signal` and a timeout
-- `sdk.auth`: login, logout, current user, password reset, registration.
+- `sdk.auth`: login, logout, password reset, registration.
   - Logout also works for a user who logged in on a Drupal page, with the token from `drupalSettings`.
   - Basic auth, or a function that returns a token, instead of the session.
 - `DrupalError` for the formats of the user routes, REST and JSON:API.
@@ -93,6 +92,7 @@ The order matters, the versions are a rough guide. There are no dates.
 - `next()` for the next page.
 - Queries from `drupal-jsonapi-params`, or as plain objects.
 - File upload.
+- The current user. Only JSON:API tells it for an existing session.
 - A clear message when JSON:API is read-only, which is Drupal's default.
 
 **Done when** an app creates and edits content with it.

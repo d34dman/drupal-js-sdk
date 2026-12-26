@@ -1,11 +1,14 @@
 {
   "name": "drupal-js-sdk",
-  "version": "0.6.0",
-  "description": "Drupal JS SDK",
+  "version": "0.7.0",
+  "description": "Small client for JavaScript apps that use a Drupal session: login, CSRF tokens, custom routes, errors and menus.",
   "keywords": [
-    "Drupal",
-    "javascript",
-    "api"
+    "drupal",
+    "drupal-session",
+    "csrf",
+    "sdk",
+    "fetch",
+    "typescript"
   ],
   "homepage": "https://github.com/d34dman/drupal-js-sdk/tree/main/packages/drupal-js-sdk#readme",
   "bugs": {
@@ -25,16 +28,8 @@
   "files": [
     "dist"
   ],
-  "dependencies": {
-    "@drupal-js-sdk/auth": "workspace:^",
-    "@drupal-js-sdk/core": "workspace:^",
-    "@drupal-js-sdk/entity": "workspace:^",
-    "@drupal-js-sdk/error": "workspace:^",
-    "@drupal-js-sdk/jsonapi": "workspace:^",
-    "@drupal-js-sdk/menu": "workspace:^",
-    "@drupal-js-sdk/storage": "workspace:^"
-  },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "sideEffects": false
 }

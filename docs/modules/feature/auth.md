@@ -1,1 +1,0 @@
-../../../packages/auth/README.md

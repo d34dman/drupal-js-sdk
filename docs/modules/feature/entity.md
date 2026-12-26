@@ -1,1 +1,0 @@
-../../../packages/entity/README.md

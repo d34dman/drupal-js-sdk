@@ -1,1 +1,0 @@
-../../../packages/role/README.md

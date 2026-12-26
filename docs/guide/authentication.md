@@ -1,140 +1,48 @@
 # Authentication
 
-Default authentication service is provided via `DrupalAuth`. It helps perform cookie-based authentication with a Drupal backend.
+## Session
 
-## Session storage
-
-Authentication needs a session storage implementation. Examples:
-
-### Memory
-
-Node or Browser
-
-```js
-import { DrupalSDK } from "drupal-js-sdk";
-import { StorageInMemory } from "@drupal-js-sdk/storage";
-
-const sdk = new DrupalSDK({ baseURL: "http://example.com" });
-const sessionStorage = new StorageInMemory();
-sdk.setSessionService(sessionStorage);
-const auth = sdk.auth;
+```ts
+const user = await sdk.auth.login("alice", "secret"); // { uid, name, roles }
+await sdk.auth.isLoggedIn(); // true
+await sdk.auth.logout();
 ```
 
-### localStorage (Browser)
+Drupal leaves out what the user may not see of the own account, for example `roles`.
 
-```js
-import { DrupalSDK } from "drupal-js-sdk";
-import { StorageInWeb } from "@drupal-js-sdk/storage";
+`logout()` throws when the user is still logged in afterwards.
 
-const sdk = new DrupalSDK({ baseURL: "http://example.com" });
-const sessionStorage = new StorageInWeb(() => window.localStorage);
-sdk.setSessionService(sessionStorage);
-const auth = sdk.auth;
+### A user who logged in on a Drupal page
+
+Drupal only accepts a logout with a token, and only tells it at login. For a user who did not use `login()`, your module has to put it into the page:
+
+```php
+$build['#attached']['drupalSettings']['my_module']['logoutToken'] =
+  \Drupal::csrfToken()->get('user/logout');
+$build['#cache']['contexts'][] = 'session';
 ```
 
-### sessionStorage (Browser)
-
-```js
-import { DrupalSDK } from "drupal-js-sdk";
-import { StorageInWeb } from "@drupal-js-sdk/storage";
-
-const sdk = new DrupalSDK({ baseURL: "http://example.com" });
-const sessionStorage = new StorageInWeb(() => window.sessionStorage);
-sdk.setSessionService(sessionStorage);
-const auth = sdk.auth;
+```ts
+await sdk.auth.logout(drupalSettings.my_module.logoutToken);
 ```
 
-## Login status
+## Accounts
 
-```js
-let logged_in = false;
-auth
-  .loginStatus()
-  .then((status) => (logged_in = status))
-  .catch(() => {
-    // Display message that login status check failed.
-  });
+```ts
+await sdk.auth.register({ name: "alice", mail: "alice@example.com", pass: "secret" });
+await sdk.auth.resetPassword({ mail: "alice@example.com" });
 ```
 
-## Login
+`register()` needs the REST resource "User registration", and visitors must be allowed to create accounts. Drupal only accepts `pass` when it does not verify the mail address.
 
-```js
-let user_info = {};
-auth
-  .login("admin", "Z1ON0101")
-  .then((data) => (user_info = data))
-  .catch(() => {
-    // Display message that login failed.
-  });
+`resetPassword()` does not tell whether there is such a user, because Drupal does not either.
+
+## Without a session
+
+```ts
+// A token, for example from OAuth. Called for each request.
+new DrupalSDK({ baseURL, auth: () => getAccessToken() });
+
+// Basic auth, only for servers.
+new DrupalSDK({ baseURL, auth: { username: "bot", password: "secret" } });
 ```
-
-## Logout (experimental)
-
-```js
-let logged_in = true;
-auth
-  .logout()
-  .then(() => {
-    logged_in = false;
-  })
-  .catch(() => {
-    // Display message that logout failed.
-  });
-```
-
-## Password Reset (experimental)
-
-Password reset request using username:
-
-```js
-auth
-  .passwordResetByUserName("admin")
-  .then(() => {
-    // Password reset request accepted.
-  })
-  .catch(() => {
-    // Display message that password reset failed.
-  });
-```
-
-Password reset request using email:
-
-```js
-auth
-  .passwordResetByMail("admin@example.com")
-  .then(() => {
-    // Password reset request accepted.
-  })
-  .catch(() => {
-    // Display message that password reset failed.
-  });
-```
-
-## Register (experimental)
-
-Some Drupal-side configuration is required:
-
-- Install and enable the `restui` module
-- Enable the User registration resource (POST /user/register)
-- Configure accepted formats and authentication (cookie)
-- Grant "Access POST on User registration resource" to Anonymous users
-
-```js
-let user_info = {};
-auth
-  .register("admin", "admin@example.com")
-  .then((data) => {
-    // Successfully registered
-    user_info = data;
-  })
-  .catch(() => {
-    // Display message that registration failed.
-  });
-```
-
-### References
-
-- Additional RPC endpoints change record: https://www.drupal.org/node/2720655
-- REST getting started: https://www.drupal.org/docs/8/core/modules/rest/1-getting-started-rest-configuration-rest-request-fundamentals
-- Anonymous users can register via REST (Change record): https://www.drupal.org/node/2752071
-- restui module: https://www.drupal.org/project/restui

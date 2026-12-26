@@ -1,1 +1,0 @@
-export { DrupalMenu } from "./DrupalMenu";

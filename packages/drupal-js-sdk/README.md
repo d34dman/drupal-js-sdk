@@ -1,42 +1,34 @@
-# drupal-js-sdk (aggregator)
+# drupal-js-sdk
 
-## Overview
+The small client for JavaScript apps that use a Drupal session, for example a Svelte, React or Vue app inside a Drupal page. It handles the login, CSRF tokens, errors and menus, for the routes of Drupal and of your own modules.
 
-Convenience bundle that re-exports the public APIs of all SDK subpackages for quick prototyping.
+No dependencies. Works in browsers and in Node.js, with Drupal 11 and 12.
 
-## Usage
-
-```js hl_lines="1 5-6 9 12-13 16-18 19-23"
-import { Drupal, DrupalAuth, DrupalMenu, DrupalEntity } from "drupal-js-sdk";
-import { JsonApiEntityAdapter } from "drupal-js-sdk";
-
-const drupal = new Drupal({ baseURL: "https://example.com" });
-
-const auth = new DrupalAuth(drupal);
-await auth.getSessionToken();
-
-const menu = new DrupalMenu(drupal);
-const items = await menu.getMenu("main");
-
-const entities = new DrupalEntity(drupal).registerAdapter(
-  "jsonapi",
-  (ctx) => new JsonApiEntityAdapter(ctx)
-);
-const node = await entities.entity({ entity: "node", bundle: "article" }).load("1");
+```
+npm install drupal-js-sdk
 ```
 
-## Public API (re-exports)
+```ts
+import { DrupalSDK, DrupalError } from "drupal-js-sdk";
 
-- `@drupal-js-sdk/core` (Core, Drupal)
-- `@drupal-js-sdk/auth` (DrupalAuth)
-- `@drupal-js-sdk/menu` (DrupalMenu)
-- `@drupal-js-sdk/entity` (EntityService, EntityLoader, DrupalEntity)
-- `@drupal-js-sdk/jsonapi` (JsonApiEntityAdapter, Adapter)
-- `@drupal-js-sdk/storage` (StorageInMemory, StorageInWeb)
-- `@drupal-js-sdk/xhr` (FetchClient, AxiosClient)
-- `@drupal-js-sdk/error` (DrupalError)
-- `@drupal-js-sdk/interfaces` (types)
+const sdk = new DrupalSDK({ baseURL: "/" });
 
-Notes
+if (!(await sdk.auth.isLoggedIn())) {
+  await sdk.auth.login("alice", "secret");
+}
 
-- This package provides a single entry point that re-exports public APIs from all subpackages.
+// Any route. The CSRF token is added to changes.
+const board = await sdk.request<Board>("/api/my-module/board/1");
+await sdk.request("/api/my-module/board/1", { method: "PATCH", json: board });
+
+try {
+  await sdk.auth.register({ name: "alice", mail: "alice@example.com" });
+} catch (error) {
+  if (error instanceof DrupalError) {
+    error.status; // 422
+    error.fields; // { name: ["The username alice is already taken."] }
+  }
+}
+```
+
+[Documentation](https://d34dman.github.io/drupal-js-sdk/) · [Changelog](https://github.com/d34dman/drupal-js-sdk/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/d34dman/drupal-js-sdk/blob/main/ROADMAP.md)

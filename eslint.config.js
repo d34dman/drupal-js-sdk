@@ -1,45 +1,42 @@
 import js from "@eslint/js";
-import noLoops from "eslint-plugin-no-loops";
 import { defineConfig, globalIgnores } from "eslint/config";
 import ts from "typescript-eslint";
 
+// "index -> auth, menu -> http -> error", see ROADMAP.md.
+const layers = { error: [], http: ["error"], auth: ["error", "http"], menu: ["error", "http"] };
+
 export default defineConfig(
-  globalIgnores(["**/dist/", "**/coverage/", "**/__tests__/", "apps/"]),
+  globalIgnores(["**/dist/", "**/coverage/", "apps/"]),
   {
     files: ["packages/**/*.ts"],
-    extends: [js.configs.recommended, ts.configs.recommended],
-    plugins: { "no-loops": noLoops },
+    extends: [js.configs.recommended, ts.configs.strictTypeChecked],
+    languageOptions: { parserOptions: { projectService: true } },
     rules: {
       "no-console": "error",
-      "no-loops/no-loops": "error",
-      "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/no-non-null-assertion": "warn",
+      "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+      "@typescript-eslint/no-confusing-void-expression": "off",
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
   {
-    // The newer packages follow stricter rules.
-    files: ["packages/{entity,jsonapi}/**/*.ts"],
-    extends: [ts.configs.recommendedTypeChecked],
-    languageOptions: { parserOptions: { projectService: true } },
+    // The type is the request of the caller.
+    files: ["packages/**/*.ts"],
+    rules: { "@typescript-eslint/no-unnecessary-type-parameters": "off" },
+  },
+  ...Object.entries(layers).map(([name, allowed]) => ({
+    files: [`packages/*/src/${name}.ts`],
     rules: {
-      "prefer-template": "error",
-      "@typescript-eslint/no-base-to-string": "off",
-      "@typescript-eslint/no-explicit-any": "error",
-      "@typescript-eslint/no-magic-numbers": [
+      "no-restricted-imports": [
         "error",
         {
-          ignore: [-1, 0, 1, 2],
-          ignoreArrayIndexes: true,
-          ignoreDefaultValues: true,
-          ignoreClassFieldInitialValues: true,
+          patterns: [
+            {
+              regex: `^(?!\\./(${allowed.join("|") || "-"})$)`,
+              message: "See the layers in ROADMAP.md.",
+            },
+          ],
         },
       ],
-      "@typescript-eslint/no-non-null-assertion": "error",
-      "@typescript-eslint/explicit-function-return-type": "error",
-      "@typescript-eslint/prefer-nullish-coalescing": "error",
-      "@typescript-eslint/prefer-optional-chain": "error",
-      "@typescript-eslint/prefer-readonly": "error",
-      "@typescript-eslint/strict-boolean-expressions": "error",
     },
-  }
+  }))
 );

@@ -1,31 +1,41 @@
-export * from "@drupal-js-sdk/error";
-export * from "@drupal-js-sdk/storage";
-export * from "@drupal-js-sdk/core";
-export * from "@drupal-js-sdk/menu";
-export * from "@drupal-js-sdk/auth";
-export * from "@drupal-js-sdk/entity";
-export * from "@drupal-js-sdk/jsonapi";
+import { Auth, type TokenStorage } from "./auth";
+import { Http, type HttpOptions, type RequestOptions } from "./http";
+import { Menu } from "./menu";
 
-import { Drupal as CoreDrupal } from "@drupal-js-sdk/core";
-import { DrupalAuth } from "@drupal-js-sdk/auth";
-import { DrupalMenu } from "@drupal-js-sdk/menu";
-import { DrupalEntity } from "@drupal-js-sdk/entity";
+export type { Auth, TokenStorage, User } from "./auth";
+export { DrupalError } from "./error";
+export type { Credentials, Query, QueryValue, RequestOptions } from "./http";
+export type { Menu, MenuItem } from "./menu";
 
-/**
- * High-level facade that exposes feature modules from a single entry.
- */
-export class DrupalSDK extends CoreDrupal {
-  /** Feature: authentication */
-  public readonly auth: DrupalAuth;
-  /** Feature: menus */
-  public readonly menu: DrupalMenu;
-  /** Feature: entities */
-  public readonly entities: DrupalEntity;
+export interface DrupalSDKOptions extends HttpOptions {
+  /** Keeps the logout token. By default the localStorage, otherwise the memory. */
+  storage?: TokenStorage;
+}
 
-  constructor(config: ConstructorParameters<typeof CoreDrupal>[0]) {
-    super(config);
-    this.auth = new DrupalAuth(this);
-    this.menu = new DrupalMenu(this);
-    this.entities = new DrupalEntity(this);
+/** A client for one Drupal site and one user. On a server, create one per request. */
+export class DrupalSDK {
+  readonly auth: Auth;
+  readonly menu: Menu;
+  private readonly http: Http;
+
+  constructor(options: DrupalSDKOptions) {
+    this.http = new Http(options);
+    this.auth = new Auth(this.http, options.storage);
+    this.menu = new Menu(this.http);
+  }
+
+  /**
+   * Sends a request to any route of the site and returns the data: parsed JSON,
+   * text, or null without content. Throws a DrupalError when it fails.
+   */
+  request<T = unknown>(path: string, options?: RequestOptions): Promise<T> {
+    return this.http.request<T>(path, options);
+  }
+
+  /**
+   * Like request(), but returns the response, for example to read its headers.
+   */
+  fetch(path: string, options?: RequestOptions): Promise<Response> {
+    return this.http.fetch(path, options);
   }
 }

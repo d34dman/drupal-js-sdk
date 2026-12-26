@@ -1,0 +1,5 @@
+name: SDK test
+type: module
+description: Routes for the tests of drupal-js-sdk.
+package: Testing
+core_version_requirement: ^11 || ^12

@@ -1,1 +1,0 @@
-export { DrupalSettings } from "./DrupalSettings";

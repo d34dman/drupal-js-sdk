@@ -1,1 +1,0 @@
-../../../packages/error/README.md

@@ -8,10 +8,8 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "paths": {
-      "drupal-js-sdk": ["./packages/drupal-js-sdk/src/index.ts"],
-      "@drupal-js-sdk/*": ["./packages/*/src/index.ts"]
-    }
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true
   },
-  "include": ["packages/*/src", "*.ts"]
+  "include": ["packages/*/src", "packages/*/tests", "*.ts"]
 }

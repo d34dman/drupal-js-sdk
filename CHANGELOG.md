@@ -4,9 +4,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-From 0.6.0 on, all packages share one version and this changelog. Changes that concern one package name it.
+Until 0.6.0, there were several packages. Changes that concern one of them name it.
 
 ## [Unreleased]
+
+A new start as one small package. `@drupal-js-sdk/*` are not continued, everything is in `drupal-js-sdk`.
+
+### Added
+- `sdk.request()` and `sdk.fetch()` for any route, with the CSRF token for changes. A token from an old session is replaced.
+- `auth: () => token` for access tokens.
+- Errors have the `status`, the message of Drupal, and the messages per field in `fields`.
+- `timeout` and `signal` also cover reading the answer.
+
+### Changed
+- `new Drupal()` is now `new DrupalSDK()`. It needs no `init()`.
+- `auth.login()` returns the user. `loginStatus()` is now `isLoggedIn()`, `forcedLogout()` is part of `logout()`, `passwordResetByUserName()` and `passwordResetByMail()` are `resetPassword()`, and `register()` takes an object.
+- `menu.getMenu()`: `items` is always a list, and the `id` is the position, for example "0.1".
+- With `auth`, no cookies are sent. Without it, they are always sent to the site, also on another domain.
+
+### Fixed
+- Menus with several levels work with Drupal core. They only worked with the old contributed module.
+- The logout works after a reload of the page.
+
+### Removed
+- Drupal 10, which is not supported any more.
+- Entities and the JSON:API adapter. They come back in a simpler form, see the roadmap. Until then, use `sdk.request()` or stay with 0.6.
+- `AxiosClient`, the storage classes, services, `DrupalRole`, `DrupalSettings`, and the error codes.
 
 ## [0.6.0] - 2026-12-26
 
