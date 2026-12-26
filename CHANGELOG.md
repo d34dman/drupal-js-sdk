@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Until 0.6.0, there were several packages. Changes that concern one of them name it.
 
+## [0.7.1] - 2026-12-27
+
+### Added
+- `csrfToken` as an option, for a page that has the token already. It is replaced when the session changes.
+- `isTimeout` for errors.
+- Guides for Drupal in a subfolder and for errors in your own format.
+
 ## [0.7.0] - 2026-12-26
 
 A new start as one small package. `@drupal-js-sdk/*` are not continued, everything is in `drupal-js-sdk`.

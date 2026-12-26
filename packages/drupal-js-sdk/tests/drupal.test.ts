@@ -143,6 +143,24 @@ describe("request", () => {
     expect(await sdk.request<Echo>(echo, { json: {} })).toMatchObject({ user: "admin" });
   });
 
+  test("uses the CSRF token of the page until the session changed", async () => {
+    const { sdk, browser } = create();
+    await sdk.auth.login("älice", "päss");
+    const csrfToken = await sdk.request<string>("/session/token");
+    const onPage = new DrupalSDK({ baseURL, fetch: browser.fetch, csrfToken });
+    const countTokenRequests = () =>
+      browser.requests.filter(({ url }) => url.endsWith("/session/token")).length;
+
+    browser.requests.length = 0;
+    expect(await onPage.request<Echo>(echo, { json: {} })).toMatchObject({ user: "älice" });
+    expect(countTokenRequests()).toBe(0);
+
+    browser.cookies.clear();
+    await sdk.auth.login("admin", "admin");
+    expect(await onPage.request<Echo>(echo, { json: {} })).toMatchObject({ user: "admin" });
+    expect(countTokenRequests()).toBe(1);
+  });
+
   test("tells why a request was refused", async () => {
     const error = await getError(
       create().sdk.request("/api/sdk-test/logout-token", { query: { _format: "json" } })

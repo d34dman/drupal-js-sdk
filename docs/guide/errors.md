@@ -8,6 +8,7 @@ Each failed request throws a `DrupalError`.
 | `status`  | The HTTP status, or `0` when there was no answer              |
 | `fields`  | Messages per field after a failed validation                  |
 | `data`    | The whole answer                                              |
+| `isTimeout` | Whether the `timeout` of the request was over               |
 | `cause`   | The original error, for example when the network is down      |
 
 ```ts
@@ -20,5 +21,17 @@ try {
   message = error.status === 0 ? "Please check your connection." : error.message;
 }
 ```
+
+## Your own format
+
+The answer of your route is in `data`. For example, when it sends `{ "errors": { "title": "required" } }`:
+
+```ts
+const { errors } = error.data as { errors: Record<string, string> };
+```
+
+If it sends a `message`, the error has it as its message too.
+
+## Aborted requests
 
 When your app aborts a request with a `signal`, it gets the reason of the signal, not a `DrupalError`.

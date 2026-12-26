@@ -1,6 +1,6 @@
 {
   "name": "drupal-js-sdk",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Small client for JavaScript apps that use a Drupal session: login, CSRF tokens, custom routes, errors and menus.",
   "keywords": [
     "drupal",

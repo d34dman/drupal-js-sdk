@@ -37,9 +37,14 @@ await sdk.auth.logout();
 | --------- | ---------------------------------------------------------------------------------- |
 | `baseURL` | The URL of the site. A path only works in browsers.                                |
 | `auth`    | Used instead of the session, see [Authentication](guide/authentication.md).        |
+| `csrfToken` | The CSRF token, if the page has it already, see [Requests](guide/requests.md#csrf-tokens). |
 | `headers` | Headers for each request to the site.                                              |
 | `fetch`   | Replaces the global `fetch`, for example for tests or logging.                     |
 | `storage` | Keeps the logout token. The default is the `localStorage`, or the memory on a server. |
+
+!!! note "Drupal in a subfolder"
+
+    In a page of Drupal, `baseURL: drupalSettings.path.baseUrl` is always right. It is `/` or, for example, `/my-site/`. The library of your app then needs `core/drupalSettings` as a dependency.
 
 !!! warning "On a server"
 

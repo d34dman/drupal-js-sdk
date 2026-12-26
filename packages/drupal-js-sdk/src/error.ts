@@ -3,6 +3,7 @@ export interface DrupalErrorOptions {
   fields?: Record<string, string[]>;
   data?: unknown;
   cause?: unknown;
+  isTimeout?: boolean;
 }
 
 /** A request that failed. */
@@ -18,11 +19,15 @@ export class DrupalError extends Error {
   /** The answer of the server: parsed JSON, or text. */
   readonly data: unknown;
 
+  /** Whether the `timeout` of the request was over. */
+  readonly isTimeout: boolean;
+
   constructor(message: string, options: DrupalErrorOptions = {}) {
     super(message, { cause: options.cause });
     this.status = options.status ?? 0;
     this.fields = options.fields ?? {};
     this.data = options.data;
+    this.isTimeout = options.isTimeout ?? false;
   }
 }
 

@@ -28,6 +28,8 @@ export interface HttpOptions {
   baseURL: string;
   /** Used instead of the session cookie. */
   auth?: Credentials;
+  /** The CSRF token, if the page has it already. A refused one is replaced. */
+  csrfToken?: string | undefined;
   /** Headers for each request to the site. */
   headers?: HeadersInit;
   /** Replaces the global fetch. */
@@ -44,6 +46,7 @@ export class Http {
   constructor(options: HttpOptions) {
     this.options = options;
     this.baseURL = options.baseURL;
+    if (options.csrfToken) this.setToken(options.csrfToken);
   }
 
   /** Returns the data of the answer: parsed JSON, text, or null without content. */
@@ -161,7 +164,7 @@ export class Http {
         isTimeout
           ? `No answer within ${options.timeout} ms.`
           : `The request failed: ${cause instanceof Error ? cause.message : String(cause)}`,
-        { status, cause }
+        { status, cause, isTimeout }
       );
     }
   }

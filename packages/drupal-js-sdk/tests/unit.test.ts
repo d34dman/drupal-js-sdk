@@ -107,6 +107,28 @@ describe("CSRF token", () => {
     expect(getHeaders(2).get("X-CSRF-Token")).toBe("token");
   });
 
+  test("from the page is used, and an empty one is not", async () => {
+    const answer = (url: string) => (url.endsWith("/token") ? new Response("new") : json({}));
+    const withToken = create(answer, { csrfToken: "page" });
+    await withToken.sdk.request("/x", { json: {} });
+    expect(withToken.fetch).toHaveBeenCalledTimes(1);
+    expect(withToken.getHeaders().get("X-CSRF-Token")).toBe("page");
+
+    const empty = create(answer, { csrfToken: "" });
+    await empty.sdk.request("/x", { json: {} });
+    expect(empty.getHeaders(1).get("X-CSRF-Token")).toBe("new");
+  });
+
+  test("from the page is not sent to other sites or with other credentials", async () => {
+    const other = create(() => json({}), { csrfToken: "page" });
+    await other.sdk.request("https://other.test/x", { json: {} });
+    expect(other.getHeaders().has("X-CSRF-Token")).toBe(false);
+
+    const bearer = create(() => json({}), { csrfToken: "page", auth: () => "token" });
+    await bearer.sdk.request("/x", { json: {} });
+    expect(bearer.getHeaders().has("X-CSRF-Token")).toBe(false);
+  });
+
   test("is not shared by instances", async () => {
     const first = create((url) => (url.endsWith("/token") ? new Response("one") : json({})));
     const second = create((url) => (url.endsWith("/token") ? new Response("two") : json({})));
@@ -176,14 +198,17 @@ describe("without an answer", () => {
     await expect(sdk.request("/x")).rejects.toMatchObject({
       name: "DrupalError",
       status: 0,
+      isTimeout: false,
       cause,
     });
   });
 
   test("the timeout is told", async () => {
-    await expect(createHanging().request("/x", { timeout: 5 })).rejects.toThrow(
-      "No answer within 5 ms."
-    );
+    await expect(createHanging().request("/x", { timeout: 5 })).rejects.toMatchObject({
+      message: "No answer within 5 ms.",
+      status: 0,
+      isTimeout: true,
+    });
   });
 
   test("an abort by the app keeps its reason", async () => {

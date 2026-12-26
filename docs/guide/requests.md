@@ -30,6 +30,26 @@ requirements:
   _csrf_request_header_token: "TRUE"
 ```
 
+In a page of Drupal, your module can put the token into the page. This saves a request:
+
+```php
+use Drupal\Core\Access\CsrfRequestHeaderAccessCheck;
+
+$build['#attached']['drupalSettings']['my_module']['csrfToken'] =
+  \Drupal::csrfToken()->get(CsrfRequestHeaderAccessCheck::TOKEN_KEY);
+$build['#cache']['contexts'][] = 'session';
+```
+
+```ts
+new DrupalSDK({ baseURL: "/", csrfToken: drupalSettings.my_module.csrfToken });
+```
+
+Do not set it as a header. The SDK does not replace a token in `headers` when the session changes.
+
+## Failed requests
+
+They are not repeated, except once after a refused CSRF token. Some other libraries do this by themselves, for example `ky`.
+
 ## Files
 
 ```ts
