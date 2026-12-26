@@ -19,7 +19,7 @@
     "url": "git+https://github.com/d34dman/drupal-js-sdk.git",
     "directory": "packages/drupal-js-sdk"
   },
-  "license": "ISC",
+  "license": "MIT",
   "author": "d34dman <shibinkidd@gmail.com>",
   "type": "module",
   "main": "./dist/index.js",

@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Until 0.6.0, there were several packages. Changes that concern one of them name it.
 
-## [Unreleased]
+## [0.7.0] - 2026-12-26
 
 A new start as one small package. `@drupal-js-sdk/*` are not continued, everything is in `drupal-js-sdk`.
 
