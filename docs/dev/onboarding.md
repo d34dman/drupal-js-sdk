@@ -31,7 +31,8 @@ Needs PHP with SQLite, and Composer.
 
 ```bash
 tests/drupal/setup.sh /tmp/drupal 11
-PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8888 -t /tmp/drupal/web /tmp/drupal/web/.ht.router.php
+cd /tmp/drupal/web   # the path of the database is relative
+PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8888 .ht.router.php
 
 # In another terminal
 DRUPAL_URL=http://127.0.0.1:8888 pnpm test

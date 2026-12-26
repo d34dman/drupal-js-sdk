@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs a small Drupal with SQLite for the tests.
 # Usage: tests/drupal/setup.sh <folder> [major version of Drupal]
-# Then:  php -S localhost:8888 -t <folder>/web <folder>/web/.ht.router.php
+# Then, in <folder>/web:  php -S localhost:8888 .ht.router.php
 set -eu
 source=$(cd "$(dirname "$0")" && pwd)
 target=$1
