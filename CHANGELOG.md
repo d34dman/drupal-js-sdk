@@ -8,7 +8,7 @@ From 0.6.0 on, all packages share one version and this changelog. Changes that c
 
 ## [Unreleased]
 
-## [0.6.0] - Unreleased
+## [0.6.0] - 2026-12-26
 
 ### Security
 - **xhr:** the default headers (for example the CSRF token), `auth` and `withCredentials` are only sent to the site at `baseURL`. Before, a request with the full URL of another site got them too. All earlier versions with a default `auth` or header are affected.
